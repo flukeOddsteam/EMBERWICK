@@ -31,3 +31,6 @@ Every asset is original to EMBERWICK. The Wayfarer, two village characters, thre
 | Phone virtual joystick | `src/game-world.ts`, `src/style.css` | Touch pointer-driven analog joystick; moves in eight directions and uses normal collision checks. |
 | `public/art/ui/menu-backdrop.jpg` | `scripts/capture-menu-backdrop.mjs` (renders the in-game Wickhollow map with the hero and HUD hidden) | Still of the village plaza shown behind the language, sign-in, world, character-select and creation screens; slowly panned in CSS. |
 | Storybook menu kit (panels, green header banners, chunky buttons, fields, plinth) | `src/menu.css`, inline SVG icons and lantern in `src/main.ts` | Original CSS/SVG UI drawn for EMBERWICK; no external art. |
+| `public/world/tiles/flagstone.png`, `public/world/tiles/cobblestone.png` | `scripts/make-stone-tiles.py` | Seamless procedural stone tiles (wrapped Voronoi stones, bevel light, dark mortar); replace the earlier soft tiles that had a visible seam band. |
+| In-game HUD (player card, real minimap, quest list, chat panel, hotbar, menu grid, menu icons) | `src/hud.css`, `src/game-world.ts` | Original CSS/SVG HUD; minimap is the game's own ground and props redrawn at 1/6 scale at load. |
+| Objective ring | `src/game-world.ts` | Pixi Graphics dotted ring marking the next quest target. |

@@ -1,5 +1,6 @@
 import './style.css';
 import './menu.css';
+import './hud.css';
 import {localSave,saltedHash,validName,type CharacterProgress,type SaveData,type StatKey} from './save';
 import {WayfarerPreview} from './wayfarer-preview';
 import {hairColors} from './wayfarer-art';
@@ -23,6 +24,9 @@ const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function readLang(){try{return localStorage.getItem(LANG_KEY)}catch{return null}}
 function writeLang(v:string){try{localStorage.setItem(LANG_KEY,v)}catch{/* private mode */}}
 function save(){localSave.save(data)}
+// Menus and HUD are authored on a 1920x1080 canvas and scaled to fit, so proportions match on every desktop size.
+function applyUiScale(){const k=innerWidth<=620?1:Math.max(.42,Math.min(1.3,innerWidth/1920,innerHeight/1080));document.documentElement.style.setProperty('--ui',k.toFixed(4))}
+applyUiScale();addEventListener('resize',applyUiScale);
 
 /* ---------- small original icon set ---------- */
 const ICON:Record<string,string>={
@@ -51,7 +55,7 @@ const icon=(n:string)=>ICON[n]||'';
 const btn=(label:string,action:string,cls='',lead='')=>`<button type="button" class="mk-btn ${cls}" data-action="${action}">${lead?`<span class="lead">${icon(lead)}</span>`:''}${label}</button>`;
 const header=(title:string,sub='',extra='',cls='')=>`<div class="mk-header ${cls}">${LANTERN}<div class="mk-heading"><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div>${extra}</div>`;
 const motes=()=>`<div class="mk-motes" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>`;
-const scene=(inner:string,cls='')=>`<div class="mk-scene"><div class="mk-world" aria-hidden="true"></div>${motes()}<div class="mk-layer ${cls}">${inner}</div></div>`;
+const scene=(inner:string,cls='')=>`<div class="mk-scene"><div class="mk-world" aria-hidden="true"></div>${motes()}<div class="mk-ui ${cls}"><div class="mk-layer">${inner}</div></div></div>`;
 const logo=(sm=false)=>`<div class="mk-logo ${sm?'sm':''}">${sm?'':FLAME}EMBERWICK<small>${t('เอมเบอร์วิก','A LANTERN TALE')}</small></div>`;
 const langBtn=()=>`<button type="button" class="mk-btn sm" data-action="language">${icon('globe')}${english?'English':'ไทย'}</button>`;
 function face(cls=''){return `<span class="mk-face ${cls}" aria-hidden="true"></span>`}
@@ -94,9 +98,9 @@ const detail=c?`${header(esc(c.name),'','','center')}<div class="mk-id">${face('
 <div class="mk-meta"><div class="full">${icon('pin').replace('<svg','<svg width="14" height="14"')} <b>${c.map}</b></div><div>${t('ยาฟื้นฟู','Tonics')}<b>${c.potions}</b></div><div>${t('สร้างเมื่อ','Created')}<b>${new Date(c.created).toLocaleDateString(english?'en-GB':'th-TH')}</b></div></div>
 <div class="mk-panel-foot">${btn(`${icon('pen')}${t('เปลี่ยนชื่อ','Rename')}`,'rename','sm')}<span class="spacer"></span>${btn(`${icon('trash')}${t('ลบ','Delete')}`,'delete','sm danger')}</div>`:'';
 return scene(`<div class="mk-topbar">${btn(`${icon('back')}${t('ย้อนกลับ','Back')}`,'back','sm')}<span class="mk-plate">${t('โลก','World')}: Wickhollow · ${t('เครื่องนี้','This device')} ${btn(t('เปลี่ยนโลก','Change'),'to-world','sm')}</span><span class="spacer"></span>${langBtn()}</div>
-<div class="mk-stagewrap"><section class="mk-panel mk-side">${header(t('ผู้พเนจรของคุณ','Your Wayfarers'),'',`<span class="count">${chars.length} / 3</span>`)}${slots}</section>
+<div class="mk-stagewrap" style="--left:460px;--right:470px"><section class="mk-panel mk-side">${header(t('ผู้พเนจรของคุณ','Your Wayfarers'),'',`<span class="count">${chars.length} / 3</span>`)}${slots}</section>
 <div class="mk-center">${c?`<div class="mk-pedestal"><div id="select-preview" class="atlas-preview"></div><div class="mk-plinth"><i class="l"></i><i class="r"></i></div><button type="button" class="mk-round mk-turn l" data-turn="-1" aria-label="${t('หมุนซ้าย','Turn left')}">${icon('back')}</button><button type="button" class="mk-round mk-turn r" data-turn="1" aria-label="${t('หมุนขวา','Turn right')}">${icon('next')}</button></div><div class="mk-nameplate">${icon('sun')} ${esc(c.name)} · ${t('ผู้พเนจร','Wayfarer')}</div>${btn(`${t('เข้าสู่โลก','Enter world')} ${icon('next')}`,'enter','primary')}`:''}</div>
-<section class="mk-panel mk-side">${detail}</section></div>`)}
+<section class="mk-panel mk-side">${detail}</section></div>`,'mk-select')}
 
 const CLASSES=[
   {id:'wayfarer',th:'ผู้พเนจร',en:'Wayfarer',open:true},
@@ -111,7 +115,7 @@ function createMarkup(){const look=`<div class="mk-look">
 <div class="mk-look-row"><span>${t('ผ้าคลุม','Cloak')}</span><div class="opts">${['#65754b','#8d6648','#5e7682','#b46b48','#7d687e','#c49b54'].map(v=>`<button type="button" class="mk-sw ${creation.tint===v?'on':''}" style="--swatch:${v}" data-opt="tint:${v}" aria-label="${v}"></button>`).join('')}</div></div></div>`;
 return scene(`<div class="mk-topbar">${btn(`${icon('back')}${t('ย้อนกลับ','Back')}`,'back','sm')}<span class="spacer"></span>${langBtn()}</div>
 <div class="mk-title-plate"><h1>${t('สร้างผู้พเนจร','Create your Wayfarer')}</h1><p>${t('เลือกอาชีพและหน้าตา ชื่อนี้จะอยู่กับคุณตลอดการเดินทาง','Pick a calling and a look — this name travels with you')}</p></div>
-<div class="mk-stagewrap"><section class="mk-panel mk-side">${header(t('อาชีพ','Calling'))}<div class="mk-filters"><button type="button" class="mk-chip on">${icon('grid')}${t('ทั้งหมด','All')}</button><button type="button" class="mk-chip">${icon('shield')}${t('แนวหน้า','Vanguard')}</button><button type="button" class="mk-chip">${icon('sword')}${t('ประชิด','Melee')}</button></div>
+<div class="mk-stagewrap" style="--left:640px;--right:480px"><section class="mk-panel mk-side">${header(t('อาชีพ','Calling'))}<div class="mk-filters"><button type="button" class="mk-chip on">${icon('grid')}${t('ทั้งหมด','All')}</button><button type="button" class="mk-chip">${icon('shield')}${t('แนวหน้า','Vanguard')}</button><button type="button" class="mk-chip">${icon('sword')}${t('ประชิด','Melee')}</button></div>
 <div class="mk-classgrid">${CLASSES.map(k=>`<div class="mk-class ${k.open?'on':'locked'}" title="${k.open?'':t('เร็ว ๆ นี้','Coming soon')}">${face()}<span>${t(k.th,k.en)}</span>${k.open?'':`<small style="opacity:.7">${t('เร็ว ๆ นี้','Soon')}</small>`}</div>`).join('')}</div></section>
 <div class="mk-center"><div class="mk-pedestal"><div id="create-preview" class="atlas-preview"></div><div class="mk-plinth"><i class="l"></i><i class="r"></i></div><button type="button" class="mk-round mk-turn l" data-turn="-1" aria-label="${t('หมุนซ้าย','Turn left')}">${icon('back')}</button><button type="button" class="mk-round mk-turn r" data-turn="1" aria-label="${t('หมุนขวา','Turn right')}">${icon('next')}</button></div>
 <div class="mk-toggle" role="group">${['หญิง','ชาย'].map(g=>`<button type="button" class="${creation.gender===g?'on':''}" data-opt="gender:${g}">${g==='หญิง'?t('หญิง','She'):t('ชาย','He')}</button>`).join('')}</div>
@@ -123,13 +127,13 @@ return scene(`<div class="mk-topbar">${btn(`${icon('back')}${t('ย้อนก�
 <div class="mk-sub">${t('เส้นทางอาชีพ','Calling path')}</div><div class="mk-path"><span>${t('ผู้พเนจร','Wayfarer')}</span><b>›</b><span>${t('ผู้คุ้มทาง','Roadwarden')}</span><b>›</b><span>${t('อัศวินตะเกียง','Lantern knight')}</span></div>
 <div class="mk-stats">${STAT_KEYS.map(k=>`<div><span>${k}</span><span class="mk-bar"><i style="width:${BASE_STATS[k]*10}%"></i></span><strong>${BASE_STATS[k]}</strong></div>`).join('')}</div>
 ${look}
-<form id="create-form" novalidate><div class="mk-namebox"><label class="mk-label">${t('ชื่อตัวละคร','Character name')}<span class="mk-field">${icon('user')}<input name="charname" id="charname" placeholder="${t('2–16 ตัวอักษร','2–16 characters')}" maxlength="16"></span></label><button type="button" class="mk-round" data-action="dice" aria-label="${t('สุ่มชื่อ','Random name')}">${icon('dice')}</button></div><div class="mk-error" id="create-error" role="alert"></div><button class="mk-btn primary wide" type="submit">${t('สร้างผู้พเนจร','Create Wayfarer')} ${icon('next')}</button></form></section></div>`)}
+<form id="create-form" novalidate><div class="mk-namebox"><label class="mk-label">${t('ชื่อตัวละคร','Character name')}<span class="mk-field">${icon('user')}<input name="charname" id="charname" placeholder="${t('2–16 ตัวอักษร','2–16 characters')}" maxlength="16"></span></label><button type="button" class="mk-round" data-action="dice" aria-label="${t('สุ่มชื่อ','Random name')}">${icon('dice')}</button></div><div class="mk-error" id="create-error" role="alert"></div><button class="mk-btn primary wide" type="submit">${t('สร้างผู้พเนจร','Create Wayfarer')} ${icon('next')}</button></form></section></div>`,'mk-create')}
 
 /* ---------- flow ---------- */
 function setScreen(next:Screen){screen=next;if(previewRig){previewRig.destroy();previewRig=null}if(next!=='game'&&game){game.destroy();game=null}render()}
 function toast(message:string,bad=false){document.querySelector('.mk-toast')?.remove();const el=document.createElement('div');el.className=`mk-toast ${bad?'bad':''}`;el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
 function lookFor(c:any){return {hair:c.hair??0,hairColor:c.hairColor,skin:c.skin??0,tint:c.tint??'#65754b'}}
-async function showPreview(id:string,look:any){const host=document.getElementById(id);if(!host)return;const scale=Math.max(.45,Math.min(.8,innerHeight*.24/318));previewRig=await WayfarerPreview.mount(host,look,scale,false)}
+async function showPreview(id:string,look:any){const host=document.getElementById(id);if(!host)return;const scale=.92;previewRig=await WayfarerPreview.mount(host,look,scale,false)}
 function render(){
   clearTimeout(stageTimer);
   if(screen==='boot'){app.innerHTML=bootMarkup();stageTimer=window.setTimeout(()=>setScreen(readLang()?'login':'language'),1400);return}

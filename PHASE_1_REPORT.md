@@ -44,3 +44,7 @@
 - `npm test` passes (9 unit tests).
 - `npm run screenshots` regenerates the full desktop and phone screen set.
 - `scripts/process-ui-icons.mjs` regenerates the six-frame item atlas from its included painted source.
+
+## Phase 3 handoff
+
+Phase 3 world rebuild details, validation results, screenshots, asset metadata, and remaining scope cuts are in [PHASE_3_REPORT.md](PHASE_3_REPORT.md).

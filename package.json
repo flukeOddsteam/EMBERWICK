@@ -10,7 +10,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "assets": "node scripts/process-painted-assets.mjs && node scripts/process-map-assets.mjs && node scripts/process-actor-assets.mjs",
+    "assets": "node scripts/process-painted-assets.mjs && node scripts/process-map-assets.mjs && node scripts/process-actor-assets.mjs && node scripts/process-world-assets.mjs && node scripts/generate-wickhollow.mjs",
+    "world:assets": "node scripts/process-world-assets.mjs && node scripts/generate-wickhollow.mjs",
+    "map:validate": "node scripts/validate-map.mjs",
     "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "repository": {

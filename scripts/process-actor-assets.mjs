@@ -27,7 +27,7 @@ for(const actor of actors){
   const cropped=await sharp(data,{raw:{width:info.width,height:info.height,channels:4}}).extract(bounds).resize({width:Math.max(1,Math.round(bounds.width*Math.min(204/bounds.width,210/bounds.height))),height:Math.max(1,Math.round(bounds.height*Math.min(204/bounds.width,210/bounds.height)))}).png().toBuffer();
   source.set(`${sourceDirs[row]}_${col}`,cropped);
  }
- const files=actor.kind==='npc'?{idle:{frames:[0,1,2,3],fps:6,loop:true}}:{idle:{frames:[0,1,4,5],fps:6,loop:true},walk:{frames:[0,1,2,3,4,5],fps:9,loop:true},hit:{frames:[2,3],fps:12,loop:false},die:{frames:[1,2,3,4,5],fps:8,loop:false}};
+  const files=actor.kind==='npc'?{idle:{frames:[0,1,4,5],fps:6,loop:true},talk:{frames:[1,2,3,4],fps:4,loop:true}}:{idle:{frames:[0,1,4,5],fps:6,loop:true},walk:{frames:[0,1,2,3,4,5],fps:10,loop:true},attack:{frames:[0,1,2,3,4,5],fps:12,loop:false},hit:{frames:[2,3],fps:12,loop:false},die:{frames:[1,2,3,4,5],fps:8,loop:false}};
  for(const [move,cfg] of Object.entries(files)){
   const outFrames=[],packed=[],frames={},animations={};
   for(let di=0;di<dirs.length;di++){

@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+const [map,manifest]=await Promise.all([fs.readFile('public/world/maps/wickhollow.json','utf8').then(JSON.parse),fs.readFile('public/world/manifest.json','utf8').then(JSON.parse)]);
+const errors=[];const defs=manifest.props,rad=(b)=>b?Math.max(b.rx||0,b.ry||0):0;
+for(const p of map.props){if(!defs[p.prop])errors.push(`Unknown prop id: ${p.prop}`);else if(!await exists(defs[p.prop].file))errors.push(`Missing asset for ${p.prop}: ${defs[p.prop].file}`)}
+async function exists(path){try{await fs.access(`public${path}`);return true}catch{return false}}
+const blocking=map.props.flatMap(p=>(defs[p.prop]?.blocks||[]).map(b=>({p,b,x:p.x,y:p.y+b.dy}))).filter(v=>rad(v.b)>0);
+for(let i=0;i<blocking.length;i++)for(let j=i+1;j<blocking.length;j++){const a=blocking[i],b=blocking[j],dx=a.x-b.x,dy=a.y-b.y,rx=rad(a.b)+rad(b.b);if(dx*dx+dy*dy<rx*rx*.62)errors.push(`Blocking props overlap: ${a.p.prop}@${a.x},${a.y} and ${b.p.prop}@${b.x},${b.y}`)}
+const cell=24,cols=Math.ceil(map.width/cell),rows=Math.ceil(map.height/cell),pass=new Uint8Array(cols*rows).fill(1),startX=Math.floor(map.spawn.x/cell),startY=Math.floor(map.spawn.y/cell);
+for(const o of blocking){const r=Math.max(rad(o.b),20),x0=Math.max(0,Math.floor((o.x-r)/cell)),x1=Math.min(cols-1,Math.floor((o.x+r)/cell)),y0=Math.max(0,Math.floor((o.y-r)/cell)),y1=Math.min(rows-1,Math.floor((o.y+r)/cell));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=x*cell+cell/2-o.x,dy=y*cell+cell/2-o.y;if((dx*dx/(r*r))+(dy*dy/(r*r))<1)pass[y*cols+x]=0}}
+const start=startY*cols+startX;if(!pass[start])errors.push('Spawn is blocked by a collision footprint');else{const seen=new Uint8Array(pass.length),queue=new Int32Array(pass.length);let h=0,t=0;queue[t++]=start;seen[start]=1;while(h<t){const i=queue[h++],x=i%cols,y=(i/cols)|0;for(const n of [x?i-1:-1,x+1<cols?i+1:-1,y?i-cols:-1,y+1<rows?i+cols:-1])if(n>=0&&pass[n]&&!seen[n]){seen[n]=1;queue[t++]=n}}if(!seen[Math.floor(map.height*.65/cell)*cols+Math.floor(map.width*.65/cell)])errors.push('Spawn cannot reach the meadow test point')}
+if(errors.length){console.error(errors.join('\n'));process.exitCode=1}else console.log(`Map valid: ${map.props.length} props, ${blocking.length} blocking footprints, spawn reaches meadow`);

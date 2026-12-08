@@ -1,8 +1,6 @@
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 const root='public/art/maps/wickhollow';
-const terrain=`${root}/painted-ground-reference.png`;
-await sharp(terrain).resize(5760,3840,{fit:'fill',kernel:'lanczos3'}).jpeg({quality:91,mozjpeg:true}).toFile(`${root}/ground.jpg`);
 const source=`${root}/painted-props-source.png`,meta=await sharp(source).metadata(),cellCols=4,cellRows=4,W=512,H=512,BASE=478;
 const names=['elder-house','shop-cottage','windmill-house','flower-cottage','tree-apple','tree-blossom','tree-fruit','tree-willow','fence-rail','fence-woven','notice-board','well','lantern-post','lantern-curve','meadow-flowers','bluebell-patch'];
 const list=[];
@@ -20,4 +18,4 @@ for(let i=0;i<list.length;i++){
 }
 await sharp({create:{width:W*list.length,height:H,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite(composites).png().toFile(`${root}/props.png`);
 await fs.writeFile(`${root}/props.json`,JSON.stringify({frames,animations,meta:{image:'props.png',format:'RGBA8888',size:{w:W*list.length,h:H},scale:'1',cellSize:{w:W,h:H},anchor:{x:.5,y:BASE/H}}},null,2));
-console.log('Painted map ground 5760×3840; 16 prop sprites packed at 512px cells');
+console.log('Packed 16 legacy painted prop sprites at 512px cells');

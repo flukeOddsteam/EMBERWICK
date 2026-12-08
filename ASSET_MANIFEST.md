@@ -13,13 +13,16 @@ Every asset is original to EMBERWICK. The Wayfarer, two village characters, thre
 | `public/art/actors/sources/{elder,shopkeeper,mossling,mushcap,bramble-boar}-sheet.png` | Image generation tool, guided by the Wayfarer and Wickhollow references | Original painted chibi sheets with five authored directions and six poses per direction. |
 | `public/art/actors/{elder,shopkeeper}/idle.png|json` | `scripts/process-actor-assets.mjs` | Four-frame idle animation, eight directions, padded feet baseline, and mirrored side/back views. |
 | `public/art/actors/{mossling,mushcap,bramble-boar}/{idle,walk,hit,die}.png|json` | Image generation tool and `scripts/process-actor-assets.mjs` | Painted idle (4) and walk (6) clips; hit uses two warm-red recolors, die uses five shrinking/tilting painted poses. Eight facing animations with three mirrored. |
-| `public/art/maps/wickhollow/painted-ground-reference.png` | Image generation tool | Painted 3:2 ground layer with grass, golden paths, and a winding stream. |
 | `public/art/maps/wickhollow/painted-props-source.png` | Image generation tool, guided by the painted ground | Transparent 4×4 sheet: four cottages, four trees, two fences, notice board, well, two lanterns, flower patch, bluebell patch. |
-| `public/art/maps/wickhollow/ground.jpg` | `scripts/process-map-assets.mjs` | Ground enlarged to a 5760×3840 explorable region (three 1920px view widths). |
 | `public/art/maps/wickhollow/props.png` and `.json` | `scripts/process-map-assets.mjs` | Extracted painted object atlas; placed and y-sorted in the PixiJS map. |
+| `public/art/maps/wickhollow/ground-materials-source.png` | Image generation tool | Original 3×3 sheet of pure ground materials; no plants, props or painted shadows. |
+| `public/art/world/sources/{vegetation-atlas,village-props-atlas}.png` | Image generation tool | Original isolated transparent vegetation and village-prop sheets; source for independently trimmed prop PNGs. |
+| `public/world/tiles/*.png` | `scripts/process-world-assets.mjs` | Nine 512×512 cross-faded storybook material tiles; seven are used by Wickhollow ground and animated water. |
+| `public/world/props/*.png` and `public/world/manifest.json` | `scripts/process-world-assets.mjs` | Forty-four independent original prop sprites, each with height, anchor, footprint shadow, collision, sway and interaction metadata. |
+| `public/world/maps/wickhollow.json` | `scripts/generate-wickhollow.mjs` | 5760×3840 material map with 8px noise-alpha paint grid, spawn, and 477 individually placed props. |
 | Dusk title scene and fireflies | `src/style.css` | Original CSS illustration and animation. |
 | Day/night tint, lantern halos, actor nameplates, combat effects, parchment inventory and zone banner | `src/game-world.ts`, `src/style.css` | Original code art and UI; ten-minute smooth light cycle and zone banner fades after three seconds. |
-| Desktop and phone screenshots | `scripts/capture-screenshots.mjs` | Playwright captures at 1920×1080 and 390×844 using a seeded character; Phase 2 adds inventory, character panel, and combat-with-skill states. |
+| Desktop and phone screenshots | `scripts/capture-screenshots.mjs` | Playwright captures at 1920×1080 and 390×844 using a seeded character; includes scenes, world, inventory, character panel, and combat-with-skill states. |
 | `public/art/ui/source/painted-item-icons.png` | Image generation tool, guided by the painted Wayfarer reference | Original 3×2 painted icon sheet: bread, leafsteel sword, reedweave vest, Moonbristle Charm, healing potion, and generic loot. |
 | `public/art/ui/items.png` and `.json` | `scripts/process-ui-icons.mjs` | Transparent 96px-cell atlas loaded by Pixi for ground loot and by CSS for the inventory/hotbar. |
 | Painted skill impact, slash arc, Guard dome, and Rally motes | `src/game-world.ts` | Original Pixi Graphics particle effects animated over the map and combat targets. |

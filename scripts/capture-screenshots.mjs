@@ -1,4 +1,29 @@
-import {chromium} from 'playwright'; import fs from 'node:fs/promises';
-const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
-async function capture(name,width,height){const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<600,hasTouch:width<600});const page=await ctx.newPage();page.on('console',m=>{if(m.type()==='error')console.error('console',m.text())});page.on('pageerror',e=>console.error('pageerror',e.message));await page.goto('http://127.0.0.1:3000/');await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-01-boot.png`});await page.waitForTimeout(900);await page.screenshot({path:`docs/screenshots/phase-1/${name}-02-title.png`});await page.getByRole('button',{name:/แตะเพื่อเริ่ม|Tap anywhere/i}).click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-03-login.png`});await page.locator('[name=username]').fill('Nida');await page.locator('#login-form button[type=submit]').click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-04-character-select.png`});await page.locator('[data-action=create]').first().click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-05-character-create.png`});await page.locator('[name=charname]').fill('Nida');await page.locator('#create-form button[type=submit]').click();await page.waitForSelector('#pixi canvas',{timeout:20000});await page.waitForTimeout(1400);await page.screenshot({path:`docs/screenshots/phase-1/${name}-06-wickhollow.png`});await ctx.close();}
-await fs.mkdir('docs/screenshots/phase-1',{recursive:true});await capture('desktop',1920,1080);await capture('phone',390,844);await browser.close();
+import {chromium} from 'playwright';
+import fs from 'node:fs/promises';
+import {spawn} from 'node:child_process';
+
+const base=process.env.EMBERWICK_BASE_URL||'http://127.0.0.1:3000';
+let server=null;
+async function isReady(){try{return (await fetch(base)).ok}catch{return false}}
+if(!await isReady()){
+  server=spawn(process.platform==='win32'?'npm.cmd':'npm',['run','dev','--','--host','127.0.0.1','--port','3000'],{stdio:'ignore'});
+  for(let attempt=0;attempt<60&&!await isReady();attempt++)await new Promise(resolve=>setTimeout(resolve,250));
+  if(!await isReady()){server.kill();throw new Error(`Vite did not start at ${base}`)}
+}
+const executable=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||'/usr/bin/chromium';
+const launchOptions={headless:true,args:['--no-sandbox']};
+try{await fs.access(executable);launchOptions.executablePath=executable}catch{}
+const browser=await chromium.launch(launchOptions);
+async function capture(name,width,height){
+  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<600,hasTouch:width<600});
+  const page=await ctx.newPage();
+  page.on('console',m=>{if(m.type()==='error')console.error('console',m.text())});
+  page.on('pageerror',e=>console.error('pageerror',e.message));
+  await page.goto(base);await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-01-boot.png`});
+  await page.waitForTimeout(900);await page.screenshot({path:`docs/screenshots/phase-1/${name}-02-title.png`});
+  await page.getByRole('button',{name:/แตะเพื่อเริ่ม|Tap anywhere/i}).click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-03-login.png`});
+  await page.locator('[name=username]').fill('Nida');await page.locator('#login-form button[type=submit]').click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-04-character-select.png`});
+  await page.locator('[data-action=create]').first().click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-05-character-create.png`});
+  await page.locator('[name=charname]').fill('Nida');await page.locator('#create-form button[type=submit]').click();await page.waitForSelector('#pixi canvas',{timeout:20000});await page.waitForTimeout(1400);await page.screenshot({path:`docs/screenshots/phase-1/${name}-06-wickhollow.png`});await ctx.close();
+}
+try{await fs.mkdir('docs/screenshots/phase-1',{recursive:true});await capture('desktop',1920,1080);await capture('phone',390,844)}finally{await browser.close();if(server)server.kill()}

@@ -4,960 +4,960 @@
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_S_1": {
       "frame": {
-        "x": 256,
+        "x": 400,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_S_2": {
       "frame": {
-        "x": 512,
+        "x": 800,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_S_3": {
       "frame": {
-        "x": 768,
+        "x": 1200,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_S_4": {
       "frame": {
-        "x": 1024,
+        "x": 1600,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_S_5": {
       "frame": {
-        "x": 1280,
+        "x": 2000,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SE_0": {
       "frame": {
         "x": 0,
-        "y": 256,
-        "w": 256,
-        "h": 256
+        "y": 360,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SE_1": {
       "frame": {
-        "x": 256,
-        "y": 256,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 360,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SE_2": {
       "frame": {
-        "x": 512,
-        "y": 256,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 360,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SE_3": {
       "frame": {
-        "x": 768,
-        "y": 256,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 360,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SE_4": {
       "frame": {
-        "x": 1024,
-        "y": 256,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 360,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SE_5": {
       "frame": {
-        "x": 1280,
-        "y": 256,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 360,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_E_0": {
       "frame": {
         "x": 0,
-        "y": 512,
-        "w": 256,
-        "h": 256
+        "y": 720,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_E_1": {
       "frame": {
-        "x": 256,
-        "y": 512,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 720,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_E_2": {
       "frame": {
-        "x": 512,
-        "y": 512,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 720,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_E_3": {
       "frame": {
-        "x": 768,
-        "y": 512,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 720,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_E_4": {
       "frame": {
-        "x": 1024,
-        "y": 512,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 720,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_E_5": {
       "frame": {
-        "x": 1280,
-        "y": 512,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 720,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NE_0": {
       "frame": {
         "x": 0,
-        "y": 768,
-        "w": 256,
-        "h": 256
+        "y": 1080,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NE_1": {
       "frame": {
-        "x": 256,
-        "y": 768,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 1080,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NE_2": {
       "frame": {
-        "x": 512,
-        "y": 768,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 1080,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NE_3": {
       "frame": {
-        "x": 768,
-        "y": 768,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 1080,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NE_4": {
       "frame": {
-        "x": 1024,
-        "y": 768,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 1080,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NE_5": {
       "frame": {
-        "x": 1280,
-        "y": 768,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 1080,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_N_0": {
       "frame": {
         "x": 0,
-        "y": 1024,
-        "w": 256,
-        "h": 256
+        "y": 1440,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_N_1": {
       "frame": {
-        "x": 256,
-        "y": 1024,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 1440,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_N_2": {
       "frame": {
-        "x": 512,
-        "y": 1024,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 1440,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_N_3": {
       "frame": {
-        "x": 768,
-        "y": 1024,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 1440,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_N_4": {
       "frame": {
-        "x": 1024,
-        "y": 1024,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 1440,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_N_5": {
       "frame": {
-        "x": 1280,
-        "y": 1024,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 1440,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NW_0": {
       "frame": {
         "x": 0,
-        "y": 1280,
-        "w": 256,
-        "h": 256
+        "y": 1800,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NW_1": {
       "frame": {
-        "x": 256,
-        "y": 1280,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 1800,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NW_2": {
       "frame": {
-        "x": 512,
-        "y": 1280,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 1800,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NW_3": {
       "frame": {
-        "x": 768,
-        "y": 1280,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 1800,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NW_4": {
       "frame": {
-        "x": 1024,
-        "y": 1280,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 1800,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_NW_5": {
       "frame": {
-        "x": 1280,
-        "y": 1280,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 1800,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_W_0": {
       "frame": {
         "x": 0,
-        "y": 1536,
-        "w": 256,
-        "h": 256
+        "y": 2160,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_W_1": {
       "frame": {
-        "x": 256,
-        "y": 1536,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 2160,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_W_2": {
       "frame": {
-        "x": 512,
-        "y": 1536,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 2160,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_W_3": {
       "frame": {
-        "x": 768,
-        "y": 1536,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 2160,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_W_4": {
       "frame": {
-        "x": 1024,
-        "y": 1536,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 2160,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_W_5": {
       "frame": {
-        "x": 1280,
-        "y": 1536,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 2160,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SW_0": {
       "frame": {
         "x": 0,
-        "y": 1792,
-        "w": 256,
-        "h": 256
+        "y": 2520,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SW_1": {
       "frame": {
-        "x": 256,
-        "y": 1792,
-        "w": 256,
-        "h": 256
+        "x": 400,
+        "y": 2520,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SW_2": {
       "frame": {
-        "x": 512,
-        "y": 1792,
-        "w": 256,
-        "h": 256
+        "x": 800,
+        "y": 2520,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SW_3": {
       "frame": {
-        "x": 768,
-        "y": 1792,
-        "w": 256,
-        "h": 256
+        "x": 1200,
+        "y": 2520,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SW_4": {
       "frame": {
-        "x": 1024,
-        "y": 1792,
-        "w": 256,
-        "h": 256
+        "x": 1600,
+        "y": 2520,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     },
     "wayfarer_walk_SW_5": {
       "frame": {
-        "x": 1280,
-        "y": 1792,
-        "w": 256,
-        "h": 256
+        "x": 2000,
+        "y": 2520,
+        "w": 400,
+        "h": 360
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       },
       "sourceSize": {
-        "w": 256,
-        "h": 256
+        "w": 400,
+        "h": 360
       }
     }
   },
@@ -1033,13 +1033,13 @@
     "image": "walk.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1536,
-      "h": 2048
+      "w": 2400,
+      "h": 2880
     },
     "scale": "1",
     "frameSize": {
-      "w": 256,
-      "h": 256
+      "w": 400,
+      "h": 360
     },
     "anchor": {
       "x": 0.5,
@@ -1061,6 +1061,8 @@
       "SW": "SE",
       "W": "E",
       "NW": "NE"
-    }
+    },
+    "padding": 12,
+    "contentHeight": 318
   }
 }

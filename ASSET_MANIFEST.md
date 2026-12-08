@@ -20,7 +20,7 @@ Every asset is original to EMBERWICK. The Wayfarer, two village characters, thre
 | `public/world/tiles/*.png` | `scripts/process-world-assets.mjs` | Nine 512×512 cross-faded storybook material tiles; seven are used by Wickhollow ground and animated water. |
 | `public/world/decals/{grass-fringe,pebble-scatter}.png` | `scripts/process-world-assets.mjs` | Original transparent vector-painted edge decals for dirt paths and cobblestone. |
 | `public/world/props/*.png` and `public/world/manifest.json` | `scripts/process-world-assets.mjs` | Forty-four independent prop sprites, each with category-scaled height, anchor, footprint shadow, collision, sway and interaction metadata. |
-| `public/world/maps/wickhollow.json` | `scripts/generate-wickhollow.mjs` | 5760×3840 material map with 8px noise-alpha paint grid, spawn, and 535 individually placed props. |
+| `public/world/maps/wickhollow.json` | `scripts/generate-wickhollow.mjs` | 5760×3840 material map with 8px noise-alpha paint grid, spawn, and 1,250 individually placed props. |
 | Dusk menu vista and fireflies | `src/main.ts`, `src/style.css` | Original painted prop sprites over tiled materials, gradient sky, and layered parallax. |
 | Day/night tint, lantern halos, actor nameplates, combat effects, parchment inventory and zone banner | `src/game-world.ts`, `src/style.css` | Original code art and UI; ten-minute smooth light cycle and zone banner fades after three seconds. |
 | Desktop and phone screenshots | `scripts/capture-screenshots.mjs` | Playwright captures at 1920×1080 and 390×844 using a seeded character; includes scenes, world, inventory, character panel, and combat-with-skill states. |

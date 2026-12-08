@@ -1,8 +1,8 @@
-# EMBERWICK Phase 3.1 report
+# EMBERWICK Phase 3.2 report
 
 ## Ground material edges
 
-Removed the hard 8px cell-edge look with a smoothly upsampled, noise-varied alpha mask. Each non-grass material is feathered at roughly 36–48 world pixels over the tiled grass base. Hand-painted grass fringe decals soften dirt margins, and painted pebble scatter follows the cobblestone plaza edge. The map remains a 720×480 paint grid at 8px per cell; materials and placements remain data-driven.
+Removed the hard 8px cell-edge look with a smoothly upsampled, noise-varied alpha mask. Dirt, cobble, water, and plaza cores now render fully opaque with only their boundaries feathered at roughly 36–48 world pixels over the tiled grass base. Hand-painted grass fringe decals soften dirt margins, and painted pebble scatter follows the cobblestone plaza edge. The map remains a 720×480 paint grid at 8px per cell; materials and placements remain data-driven.
 
 ![Before: stepped material edges](docs/screenshots/phase-3-before-ground.png)
 
@@ -10,9 +10,9 @@ Removed the hard 8px cell-edge look with a smoothly upsampled, noise-varied alph
 
 ## World scale and meadow density
 
-The scale reference is a 100px Wayfarer. Props now use category-specific world heights: vegetation 20–90px, shrubs 50–90px, trees 180–320px, small village props 14–110px, and houses 135–320px. The map validator checks every manifest height and fails out-of-range models. Crates are 45px, barrels 55px, stone edging 18px, and fence rails 42px.
+The scale reference is a 100px Wayfarer; desktop camera zoom is raised to target a 95–110px on-screen character at 1080p, making existing world-height rules read at the intended scale. Props now use category-specific world heights: vegetation 20–90px, shrubs 50–90px, trees 180–320px, small village props 14–110px, and houses 135–320px. The map validator checks every manifest height and fails out-of-range models. Fence runs use adjoining straight segments and end corner pieces. Crates are 45px, barrels 55px, stone edging 18px, and fence rails 42px.
 
-Wickhollow now places 535 props. The map generation favors the lower meadow, tree lines, and stream banks with mixed 3–7 sprite vegetation clusters, while it skips readable road corridors and the water edge. The painted village plaza remains clear.
+Wickhollow now places 1,250 props. The map generation favors the lower meadow, tree lines, and stream banks with mixed 3–7 sprite vegetation clusters, targeting roughly 3× the prior meadow/village plant coverage, while it skips readable road corridors and the water edge. The painted village plaza remains clear.
 
 ![Before: earlier prop density](docs/screenshots/phase-3-before-density.png)
 

@@ -22,30 +22,45 @@ for(let gy=0;gy<ROWS;gy++){
  grid.push(row);
 }
 let seed=0x51b17;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const pick=a=>a[Math.floor(rand()*a.length)];
+const trailY=x=>2130-.075*x+112*Math.sin(x/720), riverX=y=>1880+y*.56+135*Math.sin(y/570);
+const onTrail=(x,y,pad=0)=>Math.abs(y-trailY(x))<110+pad, onRiver=(x,y,pad=0)=>Math.abs(x-riverX(y))<215+pad;
+const plaza={x:1310,y:1950,r:380};
 const props=[];
-const blockRadius=(id)=>/^(oak|pine|tree-)/.test(id)?38:/house|cottage|windmill/.test(id)?92:id==='well'?32:['crate','crate-stack','barrel'].includes(id)?24:0;
-const add=(prop,x,y,flip=false)=>{x=Math.round(x);y=Math.round(y);const r=blockRadius(prop);if(r&&props.some(p=>blockRadius(p.prop)&&Math.hypot(x-p.x,y-p.y)<(r+blockRadius(p.prop))*.86))return false;props.push({prop,x,y,flip});return true};
-// Architectural anchors and utility objects use hand-authored coordinates.
-for(const p of [['elder-house',670,1920],['shop-cottage',1210,1960],['windmill-house',2090,1960],['flower-cottage',1820,1830],['well',1460,1980],['notice-board',1040,1900]])add(...p);
-for(const [x,y] of [[330,1590],[1020,1630],[1620,1610],[2110,1860],[3030,1900],[3730,1760],[4700,2110]])add('lantern-post',x,y);
-for(const [start,y,count] of [[360,1960,10],[1515,1965,10],[545,1760,10]]){add('fence-corner',start-41,y);for(let i=0;i<count;i++)add('fence-straight',start+i*80,y);add('fence-corner',start+count*80-39,y)}
-add('bridge',3000,1900);add('shop-awning',1210,1895);add('crate-stack',1435,2030);add('barrel',1495,2050);add('crate',1580,2040);add('stone-edging',900,2060);add('stone-edging',970,2060);
-const treeIds=['oak-medium','oak-large','pine-medium','pine-large','tree-apple','tree-blossom','tree-fruit','tree-willow'];
-const plantIds=['grass-tuft','grass-tall','grass-yellow-flowers','clover','daisies-small','daisies-large','fern','reeds','cattails','mushrooms','bush-small','bush-medium','bush-large','bush-flowering','flower-planter','flower-barrel','meadow-flowers','bluebell-patch'];
-// A tree line frames the meadow and irregular orchard glades.
-for(let x=150;x<W-80;x+=170+rand()*90){for(const y of [260+rand()*220,H-300-rand()*240])add(treeIds[Math.floor(rand()*treeIds.length)],x+(rand()-.5)*90,y,rand()<.5)}
-for(let y=600;y<H-400;y+=250+rand()*130){for(const x of [180+rand()*220,W-240-rand()*220])add(treeIds[Math.floor(rand()*treeIds.length)],x,y+(rand()-.5)*80,rand()<.5)}
-// Small original groves break up the village edge and frame its lanes.
-for(const [id,x,y] of [['oak-medium',420,2160],['pine-medium',910,1690],['tree-blossom',950,2220],['oak-large',1460,1690],['pine-medium',2260,1740],['tree-willow',2360,2180]])add(id,x,y,rand()<.5);
-// Streamside reeds, rushes and wetland flowers in naturally spaced clumps.
-for(let y=360;y<H-280;y+=170+rand()*120){const x=1880+y*.56+135*Math.sin(y/570);for(const side of [-1,1]){const n=1+Math.floor(rand()*3);for(let k=0;k<n;k++)add(rand()<.48?'reeds':'cattails',x+side*(170+rand()*95)+(rand()-.5)*90,y+(rand()-.5)*120,rand()<.5)}}
-// Meadow flower/grass clusters of 3–7 sprites with gaps for readable paths.
-const clusters=[];for(let y=260;y<3650;y+=150)for(let x=160;x<W-140;x+=165)clusters.push([x+(rand()-.5)*70,y+(rand()-.5)*65]);
-for(let i=clusters.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[clusters[i],clusters[j]]=[clusters[j],clusters[i]]}
-for(const [x,y] of clusters){if(props.length>=1250)break;const trail=Math.abs(y-(2130-.075*x+112*Math.sin(x/720))),river=Math.abs(x-(1880+y*.56+135*Math.sin(y/570))),nearHouse=[[670,1920],[1210,1960],[2090,1960],[1820,1830]].some(([hx,hy])=>Math.hypot(x-hx,y-hy)<150);if(trail<185||river<190||nearHouse)continue;
- const n=3+Math.floor(rand()*5),base=['grass-tuft','clover','daisies-small','fern','mushrooms'][Math.floor(rand()*5)];
- for(let k=0;k<n&&props.length<1250;k++){const mix=['grass-tuft','grass-tuft','grass-tuft','clover','clover','daisies-small','daisies-large','fern','mushrooms','bush-small','bush-flowering'];const id=rand()<.3?base:mix[Math.floor(rand()*mix.length)],xx=x+(rand()-.5)*110,yy=y+(rand()-.5)*95;if(Math.abs(yy-(2130-.075*xx+112*Math.sin(xx/720)))<165)continue;add(id,xx,yy,rand()<.5)}
-}
-const map={id:'wickhollow',width:W,height:H,cellSize:C,base:'grass',materials:['grass','dirt-path','cobblestone','flagstone','riverbank-sand','mud','water'],grid:{encoding:'material-index:1-char-alpha:base36-1-char',columns:COLS,rows:ROWS,rowsData:grid},spawn:{x:1080,y:2100},props};
+// Spacing radius per category keeps the composition close to the reference: trees and houses never overlap,
+// small plants keep ~100-160 px apart instead of forming a carpet.
+const spacing=id=>/house|cottage/.test(id)?170:/^(oak|pine|tree-)/.test(id)?46:/^bush/.test(id)?30:/fence/.test(id)?0:['well','notice-board','crate-stack','shop-awning','lantern-post','lantern-curve','bridge'].includes(id)?36:/^(crate|barrel|flower-)/.test(id)?18:14;
+const near=(x,y,r)=>props.some(p=>Math.hypot(x-p.x,y-p.y)<r+spacing(p.prop));
+const add=(prop,x,y,flip=rand()<.5,force=false)=>{x=Math.round(x);y=Math.round(y);if(x<40||y<60||x>W-40||y>H-20)return false;if(!force&&near(x,y,spacing(prop)))return false;props.push({prop,x,y,flip});return true};
+const free=(x,y,pad=0)=>!onTrail(x,y,pad)&&!onRiver(x,y,pad)&&Math.hypot(x-plaza.x,y-plaza.y)>plaza.r+pad;
+// 1. Village: four 360 px cottages around the flagstone plaza, set back from the road, each with a small yard.
+const houses=[['elder-house',600,1880,false],['shop-cottage',1190,1700,false],['flower-cottage',1780,1840,true],['windmill-house',2380,1880,false]];
+for(const [id,x,y,f] of houses)add(id,x,y,f,true);
+add('shop-awning',1330,1750,false,true);add('crate-stack',1400,1790,false,true);add('barrel',1460,1800,false,true);add('crate',1060,1760,true,true);
+add('well',1310,2010,false,true);add('notice-board',980,1985,false,true);
+for(const [x,y] of [[860,2040],[1660,2050],[1010,1870],[1610,1880],[2100,2000],[2760,1990],[3260,1880],[4300,1810],[5200,1700]])add(rand()<.5?'lantern-post':'lantern-curve',x,y,false,true);
+// Yard fences: continuous runs (segment width ~160 px at 80 px tall) closed with corner posts.
+const fenceRun=(x0,y,count,kind='fence-rail')=>{add('fence-corner',x0-70,y,false,true);for(let i=0;i<count;i++)add(kind,x0+i*150,y,false,true);add('fence-corner',x0+count*150-80,y,true,true)};
+fenceRun(370,1990,3);fenceRun(2170,1990,3,'fence-woven');fenceRun(1640,1600,2,'fence-straight');
+add('flower-planter',740,1915);add('flower-barrel',1880,1880);add('flower-planter',2290,1925);add('flower-barrel',520,1915);
+add('bridge',3000,1905,false,true);
+// 2. Forest border: a 2-3 deep tree belt on every edge, the strongest framing device in the reference maps.
+const trees=['oak-medium','oak-medium','oak-large','pine-large','pine-medium','tree-willow','tree-apple'];
+for(let x=60;x<W;x+=135+rand()*60){for(const [y0,dy] of [[150,1],[H-40,-1]]){for(let row=0;row<3;row++){const y=y0+dy*(row*130+rand()*70);if(row===2&&rand()<.75)continue;add(pick(trees),x+(rand()-.5)*60,y)}}}
+for(let y=260;y<H-120;y+=135+rand()*60){for(const [x0,dx] of [[70,1],[W-70,-1]]){for(let row=0;row<3;row++){const x=x0+dx*(row*130+rand()*70);if(row===2&&rand()<.75)continue;if(!onTrail(x,y,-40))add(pick(trees),x,y+(rand()-.5)*50)}}}
+// 3. Interior tree groves (2-5 trees) breaking up the meadow, away from road, water and village.
+for(let g=0;g<18;g++){const cx=520+rand()*(W-1040),cy=560+rand()*(H-1100);if(!free(cx,cy,140)||(cx<2700&&Math.abs(cy-1900)<420))continue;const n=2+Math.floor(rand()*4);for(let k=0;k<n;k++){const x=cx+(rand()-.5)*260,y=cy+(rand()-.5)*170;if(free(x,y,60))add(pick(trees),x,y)}}
+for(const [id,x,y] of [['tree-blossom',300,1700],['oak-medium',900,1620],['tree-fruit',1590,1560],['oak-large',2050,1590],['tree-willow',2660,2260],['tree-apple',380,2330]])add(id,x,y);
+// 4. Bushes hug the tree belt, groves, houses and fences.
+const anchors=props.filter(p=>/^(oak|pine|tree-)|house|cottage|fence/.test(p.prop)).map(p=>[p.x,p.y]);
+for(let i=0;i<500&&props.filter(p=>/^bush/.test(p.prop)).length<95;i++){const [ax,ay]=pick(anchors),a=rand()*Math.PI*2,d=60+rand()*90,x=ax+Math.cos(a)*d,y=ay+Math.sin(a)*d*.55+30;if(free(x,y,20))add(pick(['bush-small','bush-small','bush-medium','bush-large','bush-flowering']),x,y)}
+// 5. Waterside reeds and cattails in small clumps along both banks.
+for(let y=380;y<H-220;y+=150+rand()*110){const rx=riverX(y);for(const side of [-1,1]){if(rand()<.25)continue;const n=1+Math.floor(rand()*3);for(let k=0;k<n;k++)add(rand()<.55?'reeds':'cattails',rx+side*(150+rand()*70),y+(rand()-.5)*90)}}
+// 6. Small plants: Poisson-spaced pairs/triples (~100-160 px apart), never on the road, water or plaza.
+const small=['grass-tuft','grass-tuft','grass-tuft','grass-tall','grass-yellow-flowers','clover','clover','daisies-small','daisies-large','fern','mushrooms','meadow-flowers','bluebell-patch'];
+let tries=0;while(props.filter(p=>small.includes(p.prop)).length<215&&tries++<20000){const x=140+rand()*(W-280),y=320+rand()*(H-560);if(!free(x,y,10))continue;if(near(x,y,70))continue;const base=pick(small),n=1+Math.floor(rand()*3);for(let k=0;k<n;k++){const id=k===0||rand()<.5?base:pick(small);add(id,x+(rand()-.5)*70,y+(rand()-.5)*45)}}
+// Village dressing: a few plants against walls and fences (not in the plaza).
+for(const [hx,hy] of houses.map(h=>[h[1],h[2]]))for(let k=0;k<4;k++)add(pick(['grass-tuft','daisies-small','fern','bush-small','clover']),hx+(rand()-.5)*240,hy+10+rand()*40);
+const map={id:'wickhollow',width:W,height:H,cellSize:C,base:'grass',materials:['grass','dirt-path','cobblestone','flagstone','riverbank-sand','mud','water'],grid:{encoding:'material-index:1-char-alpha:base36-1-char',columns:COLS,rows:ROWS,rowsData:grid},spawn:{x:1150,y:2080},props};
 await fs.mkdir('public/world/maps',{recursive:true});await fs.writeFile('public/world/maps/wickhollow.json',JSON.stringify(map));
 console.log(`Wickhollow paint grid ${COLS}×${ROWS} at ${C}px/cell; ${props.length} manifest-backed props`);

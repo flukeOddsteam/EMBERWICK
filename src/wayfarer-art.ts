@@ -6,7 +6,7 @@ export type Facing='S'|'SE'|'E'|'NE'|'N'|'NW'|'W'|'SW';
 export type WayfarerLook=Pick<Character,'hair'|'hairColor'|'skin'|'tint'>;
 type AtlasSet=Record<WayfarerMove,Spritesheet>;
 const ROOT='/art/characters/wayfarer/standard';
-const FPS:Record<WayfarerMove,number>={idle:6,walk:10,attack:12,skill:12,hit:10,die:8,sit:4};
+const FPS:Record<WayfarerMove,number>={idle:5,walk:12,attack:14,skill:14,hit:12,die:8,sit:10};
 let atlasPromise:Promise<AtlasSet>|null=null;
 const styledFrames=new Map<string,Texture>();
 const hairColors=['#50382d','#9c5d38','#d9aa55','#59656b','#b35f52','#372f40'];
@@ -24,7 +24,7 @@ export class WayfarerSprite extends AnimatedSprite{
  private constructor(atlases:AtlasSet,look:WayfarerLook,facing:Facing,scale:number){const frames=atlases.idle.animations[facing] as Texture[];super(frames.map(f=>recolor(f,look)));this.atlases=atlases;this.look={...look};this.facing=facing;this.anchor.set(.5,.92);this.scale.set(scale);this.animationSpeed=FPS.idle/60;this.play()}
  static async create(look:WayfarerLook,facing:Facing='S',scale=.5){return new WayfarerSprite(await atlases(),look,facing,scale)}
  setLook(look:WayfarerLook){this.look={...look};this.setFacing(this.facing)}
- setFacing(facing:Facing){this.facing=facing;this.textures=(this.atlases[this.move].animations[facing] as Texture[]).map(f=>recolor(f,this.look));this.gotoAndPlay(0)}
+ setFacing(facing:Facing){if(facing===this.facing&&this.textures.length)return;const frame=this.currentFrame,wasPlaying=this.playing;this.facing=facing;this.textures=(this.atlases[this.move].animations[facing] as Texture[]).map(f=>recolor(f,this.look));const keep=Math.min(frame,this.textures.length-1);if(wasPlaying)this.gotoAndPlay(keep);else this.gotoAndStop(keep)}
  setMove(move:WayfarerMove){if(this.move===move&&this.playing)return;this.move=move;this.textures=(this.atlases[move].animations[this.facing] as Texture[]).map(f=>recolor(f,this.look));this.animationSpeed=FPS[move]/60;this.loop=move==='idle'||move==='walk'||move==='sit';this.onComplete=this.loop?undefined:()=>{if(move!=='die')this.setMove('idle')};this.gotoAndPlay(0)}
 }
 export async function createWayfarer(look:WayfarerLook,facing:Facing='S',scale=.5){return WayfarerSprite.create(look,facing,scale)}

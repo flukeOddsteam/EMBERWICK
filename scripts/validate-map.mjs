@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 const [map,manifest]=await Promise.all([fs.readFile('public/world/maps/wickhollow.json','utf8').then(JSON.parse),fs.readFile('public/world/manifest.json','utf8').then(JSON.parse)]);
 const errors=[];const defs=manifest.props,rad=(b)=>b?Math.max(b.rx||0,b.ry||0):0;
 // World scale follows the reference: Wayfarer frame 180 px (body ~150), cottages 360, trees 185-320, bushes 55-95, small plants 26-85.
-const heightRange=id=>/^(oak|pine|tree-)/.test(id)?[180,330]:id.startsWith('bush-')?[50,100]:/house|cottage|windmill/.test(id)?[330,400]:/lantern-post|lantern-curve/.test(id)?[140,210]:/grass|clover|dais|flower|fern|reed|cattail|mushroom|bluebell/.test(id)?[20,90]:/well|notice|awning|bridge|crate-stack/.test(id)?[60,140]:[14,110];
+// Heights are the drawn image height, which includes the cartoon outline margin (~5-15%).
+const heightRange=id=>/^(oak|pine|tree-)/.test(id)?[180,370]:id.startsWith("bush-")?[50,115]:/house|cottage|windmill/.test(id)?[330,430]:/lantern-post|lantern-curve/.test(id)?[140,235]:/grass|clover|dais|flower|fern|reed|cattail|mushroom|bluebell/.test(id)?[20,105]:/well|notice|awning|bridge|crate-stack/.test(id)?[60,160]:[14,125];
 for(const [id,def] of Object.entries(defs)){const [min,max]=heightRange(id);if(def.height<min||def.height>max)errors.push(`Prop scale out of category range: ${id} is ${def.height}px (expected ${min}–${max}px)`)}
 for(const p of map.props){if(!defs[p.prop])errors.push(`Unknown prop id: ${p.prop}`);else if(!await exists(defs[p.prop].file))errors.push(`Missing asset for ${p.prop}: ${defs[p.prop].file}`)}
 async function exists(path){try{await fs.access(`public${path}`);return true}catch{return false}}

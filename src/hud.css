@@ -41,11 +41,11 @@
 .h2-q.done b{text-decoration:line-through;opacity:.6}.h2-q.done em{color:#4e7a33}
 
 /* chat */
-.h2-chat{position:absolute;left:18px;bottom:18px;width:560px;padding:8px 10px 10px;pointer-events:auto}
+.h2-chat{position:absolute;left:18px;bottom:18px;width:480px;padding:8px 10px 10px;pointer-events:auto}
 .h2-tabs{display:flex;gap:4px;margin-bottom:6px}
 .h2-tabs button{padding:3px 12px 5px;font:800 14px 'Nunito Sans','Noto Sans Thai';color:var(--ink);background:transparent;border:2px solid transparent;border-radius:9px}
 .h2-tabs button.on{color:var(--cream);background:#566745;border-color:var(--ink)}
-.h2-lines{height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 8px;background:rgba(48,44,36,.06);border-radius:8px}
+.h2-lines{height:128px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 8px;background:rgba(48,44,36,.06);border-radius:8px}
 .h2-lines p{margin:2px 0;font:700 14px/1.35 'Nunito Sans','Noto Sans Thai';opacity:.72}
 .h2-lines p.new{opacity:1}
 .h2-lines span{color:#a86a12;font-weight:900}

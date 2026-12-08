@@ -9,7 +9,7 @@
 .mk-scene{position:fixed;inset:0;overflow:hidden auto;font-family:var(--mk-font);color:var(--mk-cocoa);background:#5f7347}
 .mk-world{position:fixed;inset:-4%;background:url('/art/ui/menu-backdrop.jpg') 50% 50%/cover no-repeat;animation:mk-pan 70s ease-in-out infinite alternate;will-change:transform}
 @keyframes mk-pan{from{transform:translate3d(-2.5%,-1.5%,0) scale(1.04)}to{transform:translate3d(2.5%,1.5%,0) scale(1.06)}}
-.mk-scene::before{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(36,30,20,.2),radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(20,16,24,.38));background:radial-gradient(ellipse at 50% 55%,rgba(36,30,20,.14) 40%,rgba(20,16,24,.42))}
+.mk-scene::before{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(36,30,20,.2),radial-gradient(ellipse at 50% 55%,transparent 45%,rgba(20,16,24,.38));background:radial-gradient(ellipse at 50% 55%,rgba(36,30,20,.26) 40%,rgba(20,16,24,.55))}
 .mk-motes{position:fixed;inset:0;pointer-events:none}
 .mk-motes i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe39a;box-shadow:0 0 10px 3px rgba(255,205,110,.6);opacity:0;left:calc(var(--i)*7.3% + 2%);top:calc(30% + var(--i)*3.1%);animation:mk-mote calc(7s + var(--i)*.37s) ease-in-out calc(var(--i)*-.9s) infinite}
 @keyframes mk-mote{0%{opacity:0;transform:translate(0,0)}20%{opacity:.85}60%{opacity:.6}100%{opacity:0;transform:translate(26px,-120px)}}

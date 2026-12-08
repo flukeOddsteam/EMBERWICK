@@ -1,4 +1,12 @@
-# EMBERWICK Phase 1.1 report
+# EMBERWICK Phase 1.2 report
+
+## Phase 1.2 changes
+
+- Generated painted chibi atlases for the Elder and Shopkeeper, plus the Mossling, Mushcap, and Bramble Boar. Each has four-frame idle animation in five authored facings; the monsters also have six-frame walk and two-frame hit atlases and a five-frame painted-art fade/tilt die sequence. Other directions mirror the closest painted view. The monsters now wander with their idle/walk clips and play hit/die clips in combat.
+- Replaced every NPC and monster vector placeholder with the painted sprites and soft ground shadows. Added small parchment nameplates above actors; moved the area name to a centered banner that fades after three seconds.
+- Added a smooth ten-minute night tint and warm lantern halos that brighten as the map darkens.
+- Increased the real atlas character previews on select and create so they occupy roughly 55–65% of the stage height. Corrected the idle control to `ยืน · IDLE` and audited source UI for stray CJK characters, including the old dusk glyph.
+- Updated desktop and phone screenshots and asset generation for the new actor atlases.
 
 ## Phase 1.1 changes
 
@@ -14,11 +22,11 @@ Boot, title, local guest login, three character slots, deletion confirmation, ch
 
 ## Remaining placeholders / cuts
 
-- Only idle, walk, and attack have painted sheets and are used by the player controller. Skill, hit, die, and sit atlases are retained as unused placeholders.
-- The in-game NPCs and three monsters remain simple vector art; their own frame-by-frame animation, aggro/leash behavior, and rare spawn are not implemented. Defeated creatures respawn on a timer.
+- The Wayfarer still has only painted idle, walk, and attack sheets; skill, hit, die, and sit remain unused placeholders. NPCs have painted idle only. Monster hit frames use recolored painted poses, and die frames use progressively tilted/faded painted poses rather than a separately generated collapse sequence.
+- Monster idle/walk/hit/die sheets use five authored views; SW/W/NW mirror SE/E/NE. Monster aggro/leash behavior and rare boar spawn are not implemented. Defeated creatures respawn on a timer.
 - The water/house/tree collision is intentionally simple rather than a tile/navmesh system. The minimap remains decorative.
 - The four hotbar skills, stat/skill points, equipment visuals, loot drops, inventory grid, death/respawn, and full chat remain future work.
-- Map lighting is fixed; a timed day/night cycle and map fireflies remain future work. The title scene retains its animated fireflies.
+- The day/night pass is a simple full-map tint with lantern halos; local shadow casting and map fireflies remain future work. The title scene retains its animated fireflies.
 - Login is local-only and the placeholder fixed-salt passphrase hash is not server authentication.
 
 ## Validation

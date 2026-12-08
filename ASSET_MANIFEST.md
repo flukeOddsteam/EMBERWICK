@@ -1,6 +1,6 @@
 # Asset manifest
 
-Every asset is original to EMBERWICK. The Wayfarer was generated from the included character reference sheet; all three playable animation sheets were generated from that reference. Wickhollow’s painted terrain and prop sheet were generated for this project. `scripts/process-painted-assets.mjs` and `scripts/process-map-assets.mjs` crop the generated sheets, remove transparent-edge artifacts, pad sprites, and emit atlas metadata. The UI, NPCs, and monsters remain original DOM/CSS or PixiJS art.
+Every asset is original to EMBERWICK. The Wayfarer, two village characters, three monster sheets, Wickhollow terrain, and map props were generated for this project. `scripts/process-painted-assets.mjs`, `scripts/process-map-assets.mjs`, and `scripts/process-actor-assets.mjs` crop the generated sheets, remove matte backgrounds, pad sprites, and emit atlas metadata.
 
 | Asset | Source | Notes |
 |---|---|---|
@@ -9,10 +9,13 @@ Every asset is original to EMBERWICK. The Wayfarer was generated from the includ
 | `public/art/characters/wayfarer/standard/{idle,walk,attack}.png` | `scripts/process-painted-assets.mjs` | 256×256 full-body padded frame cells; eight directions, with SW/W/NW mirrored from SE/E/NE and feet aligned at y=238. |
 | `public/art/characters/wayfarer/standard/{idle,walk,attack}.json` | `scripts/process-painted-assets.mjs` | TexturePacker-style JSON atlas with direction animations, anchor, fps, and loop metadata. |
 | `public/art/characters/wayfarer/standard/{skill,hit,die,sit}.png` and `.json` | Earlier procedural art pass | Retained as unused placeholders; the player controller currently uses the painted idle, walk, and attack sheets. |
+| `public/art/actors/sources/{elder,shopkeeper,mossling,mushcap,bramble-boar}-sheet.png` | Image generation tool, guided by the Wayfarer and Wickhollow references | Original painted chibi sheets with five authored directions and six poses per direction. |
+| `public/art/actors/{elder,shopkeeper}/idle.png|json` | `scripts/process-actor-assets.mjs` | Four-frame idle animation, eight directions, padded feet baseline, and mirrored side/back views. |
+| `public/art/actors/{mossling,mushcap,bramble-boar}/{idle,walk,hit,die}.png|json` | Image generation tool and `scripts/process-actor-assets.mjs` | Painted idle (4) and walk (6) clips; hit uses two warm-red recolors, die uses five shrinking/tilting painted poses. Eight facing animations with three mirrored. |
 | `public/art/maps/wickhollow/painted-ground-reference.png` | Image generation tool | Painted 3:2 ground layer with grass, golden paths, and a winding stream. |
 | `public/art/maps/wickhollow/painted-props-source.png` | Image generation tool, guided by the painted ground | Transparent 4×4 sheet: four cottages, four trees, two fences, notice board, well, two lanterns, flower patch, bluebell patch. |
 | `public/art/maps/wickhollow/ground.jpg` | `scripts/process-map-assets.mjs` | Ground enlarged to a 5760×3840 explorable region (three 1920px view widths). |
 | `public/art/maps/wickhollow/props.png` and `.json` | `scripts/process-map-assets.mjs` | Extracted painted object atlas; placed and y-sorted in the PixiJS map. |
 | Dusk title scene and fireflies | `src/style.css` | Original CSS illustration and animation. |
-| NPCs, monsters, bridge, minimap and UI | `src/game-world.ts`, `src/main.ts`, `src/style.css` | Original game/UI code art; monster and NPC sprites remain simple vector placeholders. |
+| Day/night tint, lantern halos, actor nameplates and zone banner | `src/game-world.ts`, `src/style.css` | Original code art and UI; ten-minute smooth light cycle and zone banner fades after three seconds. |
 | Desktop and phone screenshots | `scripts/capture-screenshots.mjs` | Playwright captures at 1920×1080 and 390×844 using a seeded existing character for the select screen. |

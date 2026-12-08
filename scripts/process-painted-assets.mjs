@@ -30,7 +30,7 @@ for(const c of configs){
   for(let di=0;di<directions.length;di++){
     const sourceDir=di<5?directions[di]:['NE','E','SE'][di-5];const mirror=di>=5;const row=sourceRows.indexOf(sourceDir);const keyframes=[];
     for(let f=0;f<c.frames;f++){
-      let buf=frameBuffers.get(`${sourceDir}_${f}`);if(mirror)buf=await sharp(buf).flop().png().toBuffer();const m=await sharp(buf).metadata();const left=f*W+Math.round((W-m.width)/2),top=BASE-m.height;const name=`${directions[di]}_${f}`;
+      let buf=frameBuffers.get(`${sourceDir}_${f}`);if(mirror)buf=await sharp(buf).flop().png().toBuffer();const m=await sharp(buf).metadata();const left=f*W+Math.round((W-m.width)/2),top=BASE-m.height;const name=`wayfarer_${c.move}_${directions[di]}_${f}`;
       packed.push({input:buf,left,top:(di*H)+top});frames[name]={frame:{x:f*W,y:di*H,w:W,h:H},rotated:false,trimmed:false,spriteSourceSize:{x:0,y:0,w:W,h:H},sourceSize:{w:W,h:H}};keyframes.push(name)
     }animations[directions[di]]=keyframes
   }

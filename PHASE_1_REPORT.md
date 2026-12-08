@@ -15,7 +15,7 @@
 - No trading, party play, multiplayer/server persistence, equipment comparison or drag/drop inventory. Progress is saved locally.
 - Equipment is represented by item names/derived stats rather than new paper-doll gear overlays. There is no separate accessory slot; the rare Moonbristle Charm currently occupies the armor slot and adds its listed bonuses.
 - Skill ranks scale damage/healing, but no branching skill tree or skill-specific point costs beyond one point per rank.
-- The mobile control surface supports tap-to-move and tap-to-cast; there is no virtual analog stick. The minimap remains decorative.
+- Mobile supports a virtual joystick, tap-to-move and tap-to-cast. The minimap remains decorative.
 - Day/night uses the Phase 1 map tint and lantern halos rather than dynamic per-object shadows. Monster collision and pathing are simple; no navmesh, knockback, status UI, or boss telegraph state machine.
 
 ## Validation
@@ -23,9 +23,24 @@
 - `npm run assets` regenerates the painted Wayfarer action atlases as well as the actor and map outputs from included source art.
 - `npm run build` passes.
 - `npm test` passes (9 tests across two files), including equipment/stat derivation, skill SP/cooldown gates, skill damage, guard mitigation, level-up point/cap formulas, and healing-over-time bounds.
-- `npm run screenshots` captures eight screens at both 1920×1080 and 390×844 with Playwright; the last three show inventory, the character panel, and an active skill effect.
+- `npm run screenshots` captures nine screens at both 1920×1080 and 390×844 with Playwright; the last three show inventory, the character panel, and an active skill effect.
 
 ## Earlier phase foundations
 
 - Phase 1.1 introduced the painted Wayfarer idle/walk/attack sheets and the 5760×3840 painted Wickhollow map with camera follow, y-sorted props and simple collision.
 - Phase 1.2 added painted Elder, Shopkeeper and monster sprites, parchment nameplates, the fading zone banner, and the smooth day/night tint with lantern glows. The title/login/character selection/creation flow remains in place.
+
+## Phase 2.1 polish
+
+- Generated six original painted UI item icons in the Wayfarer/Wickhollow storybook style and packed them into one transparent atlas: Field Bread, Leafsteel Sword, Reedweave Vest, Moonbristle Charm, healing potion, and generic loot. Inventory slots, skill/potion hotbar slots, and dropped loot now use atlas art instead of emoji placeholders.
+- Reworked skill effects as distinct bright particle/painted shapes: Shield Bash has an impact flash and stun stars, Spin Slash sweeps a three-trail circular arc, Guard raises a golden protective dome, and Rallying Light sends warm motes upward. Shield Bash now retains its selected target while closing distance, casts on arrival, and stuns for 1.5 seconds.
+- Replaced the character panel's missing portrait with a painted front-facing frame from the Wayfarer reference-derived atlas. It now clearly lists equipped weapon and armor names, HP, and SP alongside progression stats.
+- Added a touch virtual joystick to the phone HUD, with continuous eight-direction movement and collision checks.
+- Refreshed screenshots on desktop and phone; the combat capture now waits for the actual Shield Bash stun message after approaching and hitting a monster, so its impact effect and damage number are visible together.
+
+## Validation update
+
+- `npm run build` passes.
+- `npm test` passes (9 unit tests).
+- `npm run screenshots` regenerates the full desktop and phone screen set.
+- `scripts/process-ui-icons.mjs` regenerates the six-frame item atlas from its included painted source.

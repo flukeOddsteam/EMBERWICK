@@ -20,3 +20,8 @@ Every asset is original to EMBERWICK. The Wayfarer, two village characters, thre
 | Dusk title scene and fireflies | `src/style.css` | Original CSS illustration and animation. |
 | Day/night tint, lantern halos, actor nameplates, combat effects, parchment inventory and zone banner | `src/game-world.ts`, `src/style.css` | Original code art and UI; ten-minute smooth light cycle and zone banner fades after three seconds. |
 | Desktop and phone screenshots | `scripts/capture-screenshots.mjs` | Playwright captures at 1920×1080 and 390×844 using a seeded character; Phase 2 adds inventory, character panel, and combat-with-skill states. |
+| `public/art/ui/source/painted-item-icons.png` | Image generation tool, guided by the painted Wayfarer reference | Original 3×2 painted icon sheet: bread, leafsteel sword, reedweave vest, Moonbristle Charm, healing potion, and generic loot. |
+| `public/art/ui/items.png` and `.json` | `scripts/process-ui-icons.mjs` | Transparent 96px-cell atlas loaded by Pixi for ground loot and by CSS for the inventory/hotbar. |
+| Painted skill impact, slash arc, Guard dome, and Rally motes | `src/game-world.ts` | Original Pixi Graphics particle effects animated over the map and combat targets. |
+| Wayfarer character panel portrait | `public/art/characters/wayfarer/standard/idle.png`, drawn by `src/game-world.ts` | Static front-facing painted atlas frame cropped onto the parchment character panel. |
+| Phone virtual joystick | `src/game-world.ts`, `src/style.css` | Touch pointer-driven analog joystick; moves in eight directions and uses normal collision checks. |

@@ -10,7 +10,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "assets": "node scripts/generate-assets.mjs",
+    "assets": "node scripts/process-painted-assets.mjs && node scripts/process-map-assets.mjs",
     "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "repository": {

@@ -1,4 +1,4 @@
-export type Character={id:string;name:string;level:number;exp:number;hp:number;sp:number;map:string;hair:number;skin:number;tint:string;gender:string;quest:number;potions:number;created:number};
+export type Character={id:string;name:string;level:number;exp:number;hp:number;sp:number;map:string;hair:number;hairColor?:number;skin:number;tint:string;gender:string;quest:number;potions:number;created:number};
 export type SaveData={account:string;passwordHash?:string;characters:Character[];activeId:string|null;position:{x:number;y:number};inventory:string[]};
 const KEY='emberwick.save.v1';
 export interface SaveService{load():SaveData|null;save(data:SaveData):void;}

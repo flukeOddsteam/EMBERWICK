@@ -16,14 +16,15 @@ try{await fs.access(executable);launchOptions.executablePath=executable}catch{}
 const browser=await chromium.launch(launchOptions);
 async function capture(name,width,height){
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<600,hasTouch:width<600});
+  await ctx.addInitScript(()=>localStorage.setItem('emberwick.save.v1',JSON.stringify({account:'Nida',characters:[{id:'phase-11-demo',name:'Nida',level:2,exp:24,hp:100,sp:52,map:'Wickhollow',hair:1,hairColor:2,skin:1,tint:'#65754b',gender:'หญิง',quest:1,potions:4,created:1}],activeId:'phase-11-demo',position:{x:1080,y:2100},inventory:['Herb tonic','Leaf sword']})));
   const page=await ctx.newPage();
   page.on('console',m=>{if(m.type()==='error')console.error('console',m.text())});
   page.on('pageerror',e=>console.error('pageerror',e.message));
   await page.goto(base);await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-01-boot.png`});
   await page.waitForTimeout(900);await page.screenshot({path:`docs/screenshots/phase-1/${name}-02-title.png`});
   await page.getByRole('button',{name:/แตะเพื่อเริ่ม|Tap anywhere/i}).click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-03-login.png`});
-  await page.locator('[name=username]').fill('Nida');await page.locator('#login-form button[type=submit]').click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-04-character-select.png`});
-  await page.locator('[data-action=create]').first().click();await page.waitForTimeout(250);await page.screenshot({path:`docs/screenshots/phase-1/${name}-05-character-create.png`});
-  await page.locator('[name=charname]').fill('Nida');await page.locator('#create-form button[type=submit]').click();await page.waitForSelector('#pixi canvas',{timeout:20000});await page.waitForTimeout(1400);await page.screenshot({path:`docs/screenshots/phase-1/${name}-06-wickhollow.png`});await ctx.close();
+  await page.locator('[name=username]').fill('Nida');await page.locator('#login-form button[type=submit]').click();await page.waitForSelector('#select-preview canvas');await page.waitForTimeout(900);await page.screenshot({path:`docs/screenshots/phase-1/${name}-04-character-select.png`});
+  await page.locator('[data-action=create]').first().click();await page.waitForSelector('#create-preview canvas');await page.waitForTimeout(900);await page.screenshot({path:`docs/screenshots/phase-1/${name}-05-character-create.png`});
+  await page.locator('[name=charname]').fill('Nida');await page.locator('#create-form button[type=submit]').click();await page.waitForSelector('#pixi canvas',{timeout:20000});await page.waitForTimeout(1800);await page.screenshot({path:`docs/screenshots/phase-1/${name}-06-wickhollow.png`});await ctx.close();
 }
 try{await fs.mkdir('docs/screenshots/phase-1',{recursive:true});await capture('desktop',1920,1080);await capture('phone',390,844)}finally{await browser.close();if(server)server.kill()}

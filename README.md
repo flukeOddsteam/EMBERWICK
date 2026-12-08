@@ -16,7 +16,7 @@ Open the Vite URL in a desktop or mobile browser. Guest accounts, characters, po
 ```sh
 npm run build       # TypeScript check + static production build
 npm test            # Vitest logic checks
-npm run assets      # Regenerate original Wayfarer frame atlases
+npm run assets      # Rebuild padded painted character and map atlases from included source sheets
 npm run screenshots # Capture the six screens at desktop and phone viewports
 ```
 

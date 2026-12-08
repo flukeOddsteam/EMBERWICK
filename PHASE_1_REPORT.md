@@ -1,29 +1,28 @@
-# EMBERWICK Phase 1 report
+# EMBERWICK Phase 1.1 report
 
-## Built
+## Phase 1.1 changes
 
-- Boot/loading, dusk title, local guest login, three character slots, delete confirmation, and character creation with name validation, gender presentation, four hairstyle choices, three skin tones, and cloak tint.
-- One Wayfarer class with original sword-and-shield character art, a generated reference sheet, and seven frame atlases with JSON metadata for eight directions.
-- PixiJS Wickhollow scene with village buildings, stream bridge, well, notice board, lanterns, meadow flowers, and soft character/monster shadows; DOM parchment menus and a responsive MMO HUD.
-- Three original creature designs (mossling, mushroom critter, bramble boar) and two NPCs (village elder and shopkeeper). Clicking a creature moves the character to it and starts repeated attacks; kills award EXP, potions, quest progress, and a level at 100 EXP. Return to the elder after three kills to complete the starter errand and claim a reward.
-- Click/tap-to-move, WASD/arrow movement, phone direction pad, a static minimap, NPC dialogue, basic shop interaction, local persistence, and a local salted SHA-256 guest passphrase hash.
-- Playwright screenshots of boot, title, login, character select, character create, and Wickhollow at desktop and phone sizes in `docs/screenshots/phase-1/`.
+- Replaced the procedural playable Wayfarer idle, walk, and attack atlases with generated hand-painted chibi sheets based on the included character reference. Each frame is cropped into a 256×256 cell with transparent head/side padding and a shared feet baseline. The sheets contain five authored views (S, SE, E, NE, N); SW, W, and NW are mirrored. Idle has 4 breathing frames, walk has 6 readable steps, and attack has 6 sword-swing poses.
+- Added a Wayfarer controller that selects all eight facings from movement direction and switches between idle, walk, and attack. Player input walks toward a clicked ground location or monster; collision checks stop movement at houses, trees, fences, and the stream.
+- Character select and create now render the real atlas in PixiJS. Previews cycle through eight directions; create-screen buttons play idle, walk, or attack. Hair style/color, skin tone, and cloak tint recolor the corresponding painted sprite palette and are saved with the character.
+- Replaced the flat game map with original generated painted terrain and a transparent prop atlas. The terrain is 5760×3840 (three 1920px view widths) with paths and a winding stream. Houses, trees, fences, a well, notice board, lanterns and flower patches are placed as painted, y-sorted Pixi sprites; the camera follows the player.
+- Updated desktop and phone screenshots to show a selected character with atlas animation and the visible player in the painted map.
 
-## Placeholders and scope cuts
+## Existing Phase 1 flow
 
-This is a playable vertical slice, not an online-ready MMORPG. The map and actors are original vector illustrations in PixiJS; the character reference is generated, while the atlases are procedural drawings interpreted from that reference. The game currently uses the south-facing idle/attack animation; the other atlases and directions are included but do not yet switch dynamically in play. The character creator’s options affect its preview, but are not yet baked into the in-game sprite. Character presentation is a stylized CSS preview rather than live atlas playback.
+Boot, title, local guest login, three character slots, deletion confirmation, character creation, Wayfarer combat, NPC dialogue, starter errand, local persistence, and a responsive HUD remain in place. Three monster types and two NPCs are present. The starter errand is accept → defeat three meadow creatures → return to the elder and claim a reward.
 
-The 3-step starter errand is accept → defeat three meadow creatures → return to claim the reward. The shop/dialogue is present, but the economy is illustrative. The following brief features were cut to keep the first flow complete and focused:
+## Remaining placeholders / cuts
 
-- Day/night timing and dynamic fireflies in the Pixi world; the title fireflies are animated, while the map lighting is fixed.
-- Monster idle/walk/attack/die animation, aggro/leash AI, rare spawn timers, and collision; defeated creatures reappear on a simple timer.
-- Four functional skills with cooldowns/SP/effects, stat and skill points, equipment visuals, inventory grid/loot pickup, death/respawn, and full chat.
-- A large 4–6-screen map; this version is a compact single-screen village and meadow scene. The minimap is decorative.
-- Full language coverage and a proper installable account flow. English toggle coverage is partial; the guest credential is local-only and the fixed-salt hash is only a placeholder until server authentication exists.
+- Only idle, walk, and attack have painted sheets and are used by the player controller. Skill, hit, die, and sit atlases are retained as unused placeholders.
+- The in-game NPCs and three monsters remain simple vector art; their own frame-by-frame animation, aggro/leash behavior, and rare spawn are not implemented. Defeated creatures respawn on a timer.
+- The water/house/tree collision is intentionally simple rather than a tile/navmesh system. The minimap remains decorative.
+- The four hotbar skills, stat/skill points, equipment visuals, loot drops, inventory grid, death/respawn, and full chat remain future work.
+- Map lighting is fixed; a timed day/night cycle and map fireflies remain future work. The title scene retains its animated fireflies.
+- Login is local-only and the placeholder fixed-salt passphrase hash is not server authentication.
 
-## Next
+## Validation
 
-1. Extend the map and collision/navigation layer, then add day/night and monster AI.
-2. Drive all eight atlas directions and move/attack/skill states from the player controller; add layered customization.
-3. Add inventory, equipment, functional skills, stat/skill progression, and the remaining quest/shop steps.
-4. Replace local credentials with a server-backed `SaveService` adapter when online play begins.
+- `npm run assets` regenerates padded character atlases and the painted Wickhollow map layers from the included generated source sheets.
+- `npm run screenshots` captures boot, title, login, character select, character create, and Wickhollow at 1920×1080 and 390×844.
+- `npm run build` and `npm test` pass.

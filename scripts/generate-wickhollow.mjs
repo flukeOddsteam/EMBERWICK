@@ -38,11 +38,13 @@ const plantIds=['grass-tuft','grass-tall','grass-yellow-flowers','clover','daisi
 for(let x=150;x<W-80;x+=170+rand()*90){for(const y of [260+rand()*220,H-300-rand()*240])add(treeIds[Math.floor(rand()*treeIds.length)],x+(rand()-.5)*90,y,rand()<.5)}
 for(let y=600;y<H-400;y+=250+rand()*130){for(const x of [180+rand()*220,W-240-rand()*220])add(treeIds[Math.floor(rand()*treeIds.length)],x,y+(rand()-.5)*80,rand()<.5)}
 // Streamside reeds, rushes and wetland flowers in naturally spaced clumps.
-for(let y=360;y<H-280;y+=170+rand()*120){const x=1880+y*.56+135*Math.sin(y/570);for(const side of [-1,1]){const n=2+Math.floor(rand()*4);for(let k=0;k<n;k++)add(rand()<.48?'reeds':'cattails',x+side*(170+rand()*95)+(rand()-.5)*90,y+(rand()-.5)*120,rand()<.5)}}
+for(let y=360;y<H-280;y+=170+rand()*120){const x=1880+y*.56+135*Math.sin(y/570);for(const side of [-1,1]){const n=1+Math.floor(rand()*3);for(let k=0;k<n;k++)add(rand()<.48?'reeds':'cattails',x+side*(170+rand()*95)+(rand()-.5)*90,y+(rand()-.5)*120,rand()<.5)}}
 // Meadow flower/grass clusters of 3–7 sprites with gaps for readable paths.
-while(props.length<472){let x=180+rand()*(W-360),y=180+rand()*(H-360);const trail=Math.abs(y-(2130-.075*x+112*Math.sin(x/720))),river=Math.abs(x-(1880+y*.56+135*Math.sin(y/570)));if(trail<155||river<250)continue;
- let n=3+Math.floor(rand()*5),base=plantIds[Math.floor(rand()*plantIds.length)];if(x<2550&&y>1550&&y<2250)base=['flower-planter','flower-barrel','meadow-flowers','daisies-small','bush-flowering'][Math.floor(rand()*5)];
- for(let k=0;k<n&&props.length<484;k++){const pick=rand();const id=pick<.16?treeIds[Math.floor(rand()*treeIds.length)]:rand()<.25?base:plantIds[Math.floor(rand()*plantIds.length)];let xx=x+(rand()-.5)*150,yy=y+(rand()-.5)*120;if(Math.abs(yy-(2130-.075*xx+112*Math.sin(xx/720)))<145)continue;add(id,xx,yy,rand()<.5)}
+const clusters=[];for(let y=2300;y<3650;y+=170)for(let x=170;x<W-160;x+=235)clusters.push([x+(rand()-.5)*90,y+(rand()-.5)*70]);
+for(let i=clusters.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[clusters[i],clusters[j]]=[clusters[j],clusters[i]]}
+for(const [x,y] of clusters){if(props.length>=535)break;const trail=Math.abs(y-(2130-.075*x+112*Math.sin(x/720))),river=Math.abs(x-(1880+y*.56+135*Math.sin(y/570)));if(trail<175||river<260)continue;
+ const n=3+Math.floor(rand()*5),base=['grass-tuft','clover','daisies-small','fern','mushrooms'][Math.floor(rand()*5)];
+ for(let k=0;k<n&&props.length<535;k++){const mix=['grass-tuft','grass-tall','grass-yellow-flowers','clover','daisies-small','daisies-large','fern','mushrooms'];const id=rand()<.3?base:mix[Math.floor(rand()*mix.length)],xx=x+(rand()-.5)*125,yy=y+(rand()-.5)*110;if(Math.abs(yy-(2130-.075*xx+112*Math.sin(xx/720)))<155)continue;add(id,xx,yy,rand()<.5)}
 }
 const map={id:'wickhollow',width:W,height:H,cellSize:C,base:'grass',materials:['grass','dirt-path','cobblestone','flagstone','riverbank-sand','mud','water'],grid:{encoding:'material-index:1-char-alpha:base36-1-char',columns:COLS,rows:ROWS,rowsData:grid},spawn:{x:1080,y:2100},props};
 await fs.mkdir('public/world/maps',{recursive:true});await fs.writeFile('public/world/maps/wickhollow.json',JSON.stringify(map));

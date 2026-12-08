@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 const [map,manifest]=await Promise.all([fs.readFile('public/world/maps/wickhollow.json','utf8').then(JSON.parse),fs.readFile('public/world/manifest.json','utf8').then(JSON.parse)]);
 const errors=[];const defs=manifest.props,rad=(b)=>b?Math.max(b.rx||0,b.ry||0):0;
+const heightRange=id=>/^(oak|pine|tree-)/.test(id)?[180,320]:id.startsWith('bush-')?[50,90]:/house|cottage|windmill/.test(id)?[135,320]:/grass|clover|dais|flower|fern|reed|cattail|mushroom/.test(id)?[20,90]:[14,110];
+for(const [id,def] of Object.entries(defs)){const [min,max]=heightRange(id);if(def.height<min||def.height>max)errors.push(`Prop scale out of category range: ${id} is ${def.height}px (expected ${min}–${max}px)`)}
 for(const p of map.props){if(!defs[p.prop])errors.push(`Unknown prop id: ${p.prop}`);else if(!await exists(defs[p.prop].file))errors.push(`Missing asset for ${p.prop}: ${defs[p.prop].file}`)}
 async function exists(path){try{await fs.access(`public${path}`);return true}catch{return false}}
 const blocking=map.props.flatMap(p=>(defs[p.prop]?.blocks||[]).map(b=>({p,b,x:p.x,y:p.y+b.dy}))).filter(v=>rad(v.b)>0);

@@ -38,3 +38,45 @@
 .stage-props .stage-paved{position:absolute;left:29%;bottom:-13%;width:44%;height:42%;border-radius:50%;transform:rotate(-5deg);background:url('/world/tiles/flagstone.png') repeat;background-size:90px 90px;box-shadow:0 -5px 14px rgba(32,39,31,.18)}
 .stage-props{overflow:hidden}.stage-house,.stage-tree,.stage-flowers,.stage-lantern{z-index:2}.stage-paved{z-index:1}.stage-turf{z-index:0}
 @media(max-width:620px){.scene-home{height:48%;width:26%}.scene-oak{height:71%}.scene-ground{height:39%}.scene-plaza{left:12%;width:88%}}
+
+/* ---- HUD parity pass: reference layout (portrait top-left, minimap + quest tracker top-right,
+   chat bottom-left, 56 px hotbar bottom-centre, menu dock bottom-right) and readable 12-18 px type.
+   Chunky parchment panels with a dark outline and a hard offset shadow; EMBERWICK's own palette. */
+:root{--ew-parch:#f2e5c6;--ew-parch-2:#e5d3a9;--ew-ink:#33291f;--ew-gold:#c08a3e;--ew-hp:#c05a4a;--ew-sp:#4f93a3;--ew-exp:#dba542;--ew-shadow:3px 3px 0 rgba(51,41,31,.38)}
+@media(min-width:621px){
+ .hud-top{display:block;left:16px;right:16px;top:16px;height:300px}
+ .hero-card,.quest-chip,.minimap{position:absolute;background:var(--ew-parch);color:var(--ew-ink);border:3px solid var(--ew-ink);border-radius:9px;box-shadow:var(--ew-shadow);backdrop-filter:none}
+ .hero-card{left:0;top:0;height:auto;width:330px;padding:8px 14px 10px 54px;margin-left:46px;gap:0;overflow:visible}
+ .hud-portrait{position:absolute;left:-46px;top:-6px;width:92px;height:92px;border-radius:50%;border:4px solid var(--ew-ink);box-shadow:inset 0 0 0 4px var(--ew-gold),var(--ew-shadow);background:radial-gradient(circle at 50% 42%,#fbf0d4 0 55%,#d8c091 100%);overflow:hidden;z-index:2}
+ .hud-portrait i{position:absolute;inset:0;background:url(/art/characters/wayfarer/standard/idle.png) 0 0/400% auto no-repeat;transform:scale(2.1);transform-origin:50% 48%}
+ .hero-info>b{font:700 18px 'Fraunces','Noto Sans Thai',serif;color:var(--ew-ink)}
+ .hero-info>b i{font:800 13px 'DM Sans';color:var(--ew-gold);font-style:normal}
+ .bar{height:15px;margin-top:5px;border:2px solid var(--ew-ink);border-radius:6px;background:#4b4034}
+ .bar i{border-radius:3px}
+ .hp i{background:linear-gradient(#d97464,var(--ew-hp))}
+ .sp i{background:linear-gradient(#77b9c6,var(--ew-sp))}
+ .hero-info small{display:block;margin-top:5px;font:700 12px 'DM Sans','Noto Sans Thai';color:#6a5843}
+ .minimap{right:0;top:0;width:268px;padding:8px 10px 10px;text-align:left}
+ .minimap>span{font:800 12px 'DM Sans';letter-spacing:.1em;color:var(--ew-ink)}
+ .mini-map{height:150px;margin:6px 0;border:2px solid var(--ew-ink);border-radius:6px}
+ .minimap small{font:700 12px 'DM Sans','Noto Sans Thai';color:#6a5843}
+ .quest-chip{right:0;top:222px;left:auto;width:268px;min-width:0;margin:0;padding:9px 12px 11px;text-align:left}
+ .quest-chip span{font:800 11px 'DM Sans';letter-spacing:.08em;color:var(--ew-gold)}
+ .quest-chip b{font:700 15px 'Noto Sans Thai','DM Sans';color:var(--ew-ink);margin:5px 0 2px}
+ .quest-chip small{font:600 12px 'DM Sans';color:#6a5843}
+ .hud-bottom{left:16px;right:16px;bottom:16px}
+ .system-log{width:360px;padding:10px 14px;background:rgba(48,40,30,.84);border:3px solid var(--ew-ink);border-radius:8px;box-shadow:var(--ew-shadow)}
+ .system-log>b{font:800 12px 'DM Sans';color:#e8c47a}
+ .system-log p{font:600 14px 'Noto Sans Thai','DM Sans';color:#f6ecd5;margin:6px 0}
+ .system-log small{font:600 11px 'DM Sans';color:#cbbd9e}
+ .hotbar{gap:6px;padding:8px 10px;background:var(--ew-parch);border:3px solid var(--ew-ink);border-radius:10px;box-shadow:var(--ew-shadow)}
+ .hotkey{width:56px;height:56px;border:3px solid var(--ew-ink);border-radius:7px;background:#5d4d3c;box-shadow:inset 0 0 0 2px #9d7b4d;overflow:visible}
+ .hotkey kbd{position:absolute;top:-8px;left:-6px;min-width:20px;height:20px;padding:0 4px;display:grid;place-items:center;border:2px solid var(--ew-ink);border-radius:5px;background:var(--ew-parch);color:var(--ew-ink);font:800 12px 'DM Sans';z-index:2}
+ .hotkey>small{bottom:-19px;font:700 11px 'Noto Sans Thai','DM Sans';color:var(--ew-ink);text-shadow:0 1px 0 #f7ecd2}
+ .hotbar{padding-bottom:24px}
+ .hud-menu{flex-direction:row;gap:8px;padding:8px 10px;background:var(--ew-parch);border:3px solid var(--ew-ink);border-radius:10px;box-shadow:var(--ew-shadow)}
+ .hud-menu button{width:52px;height:56px;border:3px solid var(--ew-ink);border-radius:8px;background:#5d4d3c;color:#f2d48e;font-size:20px;box-shadow:inset 0 0 0 2px #9d7b4d}
+ .hud-menu button small{white-space:nowrap;font:700 10px 'Noto Sans Thai','DM Sans';color:#f6ecd5}
+ .zone-banner{top:24px;padding:10px 26px;border:3px solid var(--ew-ink);border-radius:10px;background:var(--ew-parch);color:var(--ew-ink);box-shadow:var(--ew-shadow);font:800 16px 'Fraunces','Noto Sans Thai',serif;letter-spacing:.06em}
+}
+@media(min-width:621px) and (max-width:1100px){.system-log{width:260px}.hero-card{width:280px}.minimap,.quest-chip{width:220px}.mini-map{height:110px}.quest-chip{top:180px}}

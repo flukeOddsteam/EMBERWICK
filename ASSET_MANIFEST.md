@@ -29,3 +29,5 @@ Every asset is original to EMBERWICK. The Wayfarer, two village characters, thre
 | Painted skill impact, slash arc, Guard dome, and Rally motes | `src/game-world.ts` | Original Pixi Graphics particle effects animated over the map and combat targets. |
 | Wayfarer character panel portrait | `public/art/characters/wayfarer/standard/idle.png`, drawn by `src/game-world.ts` | Static front-facing painted atlas frame cropped onto the parchment character panel. |
 | Phone virtual joystick | `src/game-world.ts`, `src/style.css` | Touch pointer-driven analog joystick; moves in eight directions and uses normal collision checks. |
+| `public/art/ui/menu-backdrop.jpg` | `scripts/capture-menu-backdrop.mjs` (renders the in-game Wickhollow map with the hero and HUD hidden) | Still of the village plaza shown behind the language, sign-in, world, character-select and creation screens; slowly panned in CSS. |
+| Storybook menu kit (panels, green header banners, chunky buttons, fields, plinth) | `src/menu.css`, inline SVG icons and lantern in `src/main.ts` | Original CSS/SVG UI drawn for EMBERWICK; no external art. |

@@ -12,7 +12,9 @@ const styledFrames=new Map<string,Texture>();
 const hairColors=['#50382d','#9c5d38','#d9aa55','#59656b','#b35f52','#372f40'];
 const skinColors=['#f0c49c','#d99e72','#ad7152'];
 export function getLookColors(look:WayfarerLook){return {hair:hairColors[look.hairColor??look.hair],skin:skinColors[look.skin],cloak:look.tint}}
-async function atlases(){return atlasPromise??=(async()=>Object.fromEntries(await Promise.all((['idle','walk','attack','skill','hit','die','sit'] as WayfarerMove[]).map(async move=>[move,await Assets.load(`${ROOT}/${move}.json`) as Spritesheet]))) as AtlasSet)()}
+// skill/hit/die/sit still use the old helmet design, so until they are repainted they borrow the new art
+const SOURCE:Record<WayfarerMove,WayfarerMove>={idle:'idle',walk:'walk',attack:'attack',skill:'attack',hit:'idle',die:'idle',sit:'idle'};
+async function atlases(){return atlasPromise??=(async()=>{const loaded:Partial<Record<WayfarerMove,Spritesheet>>={};for(const move of ['idle','walk','attack'] as WayfarerMove[])loaded[move]=await Assets.load(`${ROOT}/${move}.json`) as Spritesheet;return Object.fromEntries((Object.keys(SOURCE) as WayfarerMove[]).map(m=>[m,loaded[SOURCE[m]]!])) as AtlasSet})()}
 function rgb(hex:string){const n=parseInt(hex.replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255]}
 function recolor(frame:Texture,look:WayfarerLook){const colors=getLookColors(look),key=`${frame.source.uid}:${frame.frame.x}:${frame.frame.y}:${colors.hair}:${colors.skin}:${colors.cloak}`;const cache=styledFrames.get(key);if(cache)return cache;
  const source=frame.source.resource as CanvasImageSource;const canvas=document.createElement('canvas');canvas.width=frame.frame.width;canvas.height=frame.frame.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return frame;ctx.drawImage(source,frame.frame.x,frame.frame.y,frame.frame.width,frame.frame.height,0,0,canvas.width,canvas.height);const image=ctx.getImageData(0,0,canvas.width,canvas.height),d=image.data;

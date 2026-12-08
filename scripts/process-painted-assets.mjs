@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
+import {segmentSheet,bodyAnchorX} from './lib/segment-sheet.mjs';
 
 const root='public/art/characters/wayfarer';
 const out=`${root}/standard`;
@@ -18,27 +19,16 @@ await fs.mkdir(out,{recursive:true});
 function alphaBounds(raw,w,h){let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=raw[(y*w+x)*4+3];if(a>24){if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y}}return x1<0?null:{left:x0,top:y0,width:x1-x0+1,height:y1-y0+1}}
 for(const c of configs){
   const W=c.cellW,H=c.cellH,BASE=Math.round(H*.92),CONTENT_H=318;
-  const src=sharp(c.file);const meta=await src.metadata();const cells=[];
-  for(let row=0;row<c.rows;row++)for(let col=0;col<c.cols;col++){
-    const left=Math.round(col*meta.width/c.cols),right=Math.round((col+1)*meta.width/c.cols),top=Math.round(row*meta.height/c.rows),bottom=Math.round((row+1)*meta.height/c.rows);
-    const {data,info}=await sharp(c.file).extract({left,top,width:right-left,height:bottom-top}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-    // Strip a neutral matte only when it is connected to the cell edge, preserving pale painted highlights.
-    const seen=new Uint8Array(info.width*info.height),queue=new Int32Array(info.width*info.height);let head=0,tail=0;
-    const matte=i=>{const p=i*4,r=data[p],g=data[p+1],b=data[p+2];return data[p+3]>0&&Math.min(r,g,b)>214&&Math.max(r,g,b)-Math.min(r,g,b)<24};
-    const seed=i=>{if(!seen[i]&&matte(i)){seen[i]=1;queue[tail++]=i}};
-    for(let x=0;x<info.width;x++){seed(x);seed((info.height-1)*info.width+x)}for(let y=0;y<info.height;y++){seed(y*info.width);seed(y*info.width+info.width-1)}
-    while(head<tail){const i=queue[head++],x=i%info.width,y=(i/info.width)|0;data[i*4+3]=0;if(x)seed(i-1);if(x+1<info.width)seed(i+1);if(y)seed(i-info.width);if(y+1<info.height)seed(i+info.width)}
-    const bounds=alphaBounds(data,info.width,info.height);if(!bounds)throw new Error(`Empty ${c.move} frame ${row},${col}`);
-    cells.push({row,col,raw:data,width:info.width,height:info.height,bounds});
-  }
+  const figures=await segmentSheet(c.file,c.cols,c.rows);const cells=[];
+  for(const [key,f] of figures){const [row,col]=key.split('_').map(Number);cells.push({row,col,raw:f.raw,width:f.width,height:f.height,bounds:{left:0,top:0,width:f.width,height:f.height}})}
   const commonScale=Math.min((W-24)/Math.max(...cells.map(x=>x.bounds.width)),CONTENT_H/Math.max(...cells.map(x=>x.bounds.height)));
   const frameBuffers=new Map();
-  for(const cell of cells){const cropped=await sharp(cell.raw,{raw:{width:cell.width,height:cell.height,channels:4}}).extract(cell.bounds).resize({width:Math.max(1,Math.round(cell.bounds.width*commonScale)),height:Math.max(1,Math.round(cell.bounds.height*commonScale)),fit:'fill'}).png().toBuffer();const key=`${sourceRows[cell.row]}_${cell.col}`;frameBuffers.set(key,cropped)}
+  for(const cell of cells){const ax=bodyAnchorX(cell.raw,cell.width,cell.height)*commonScale;const cropped=await sharp(cell.raw,{raw:{width:cell.width,height:cell.height,channels:4}}).resize({width:Math.max(1,Math.round(cell.bounds.width*commonScale)),height:Math.max(1,Math.round(cell.bounds.height*commonScale)),fit:'fill'}).png().toBuffer();const key=`${sourceRows[cell.row]}_${cell.col}`;frameBuffers.set(key,{buf:cropped,ax})}
   const packed=[];const frames={};const animations={};
   for(let di=0;di<directions.length;di++){
     const sourceDir=di<5?directions[di]:['NE','E','SE'][di-5];const mirror=di>=5;const row=sourceRows.indexOf(sourceDir);const keyframes=[];
     for(let f=0;f<c.frames;f++){
-      let buf=frameBuffers.get(`${sourceDir}_${f}`);if(mirror)buf=await sharp(buf).flop().png().toBuffer();const m=await sharp(buf).metadata();const left=f*W+Math.round((W-m.width)/2),top=BASE-m.height;const name=`wayfarer_${c.move}_${directions[di]}_${f}`;
+      const fb=frameBuffers.get(`${sourceDir}_${f}`);let buf=fb.buf;if(mirror)buf=await sharp(buf).flop().png().toBuffer();const m=await sharp(buf).metadata();const ax=mirror?m.width-fb.ax:fb.ax;const left=f*W+Math.max(4,Math.min(W-4-m.width,Math.round(W/2-ax))),top=BASE-m.height;const name=`wayfarer_${c.move}_${directions[di]}_${f}`;
       packed.push({input:buf,left,top:(di*H)+top});frames[name]={frame:{x:f*W,y:di*H,w:W,h:H},rotated:false,trimmed:false,spriteSourceSize:{x:0,y:0,w:W,h:H},sourceSize:{w:W,h:H}};keyframes.push(name)
     }animations[directions[di]]=keyframes
   }

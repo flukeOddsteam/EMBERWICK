@@ -1,36 +1,31 @@
-# EMBERWICK Phase 1.2 report
+# EMBERWICK Phase 2 report
 
-## Phase 1.2 changes
+## Phase 2 gameplay
 
-- Generated painted chibi atlases for the Elder and Shopkeeper, plus the Mossling, Mushcap, and Bramble Boar. Each has four-frame idle animation in five authored facings; the monsters also have six-frame walk and two-frame hit atlases and a five-frame painted-art fade/tilt die sequence. Other directions mirror the closest painted view. The monsters now wander with their idle/walk clips and play hit/die clips in combat.
-- Replaced every NPC and monster vector placeholder with the painted sprites and soft ground shadows. Added small parchment nameplates above actors; moved the area name to a centered banner that fades after three seconds.
-- Added a smooth ten-minute night tint and warm lantern halos that brighten as the map darkens.
-- Increased the real atlas character previews on select and create so they occupy roughly 55–65% of the stage height. Corrected the idle control to `ยืน · IDLE` and audited source UI for stray CJK characters, including the old dusk glyph.
-- Updated desktop and phone screenshots and asset generation for the new actor atlases.
+- Added four Wayfarer action sheets generated as original painted chibi art from the reference sheet: skill (6 frames), hit (2), die (5), and sit (2). The frame processor crops them into padded 256px cells, removes the sheet matte, aligns feet, and builds the same five authored directions (S, SE, E, NE, N) with mirrored SW/W/NW. Player attacks, hit reactions, skill casts, death fade, respawn and sit-capable preview atlas clips now use the animation controller.
+- Added Shield Bash (18 SP, cooldown, target hit and 1.5s stun), Spin Slash (AoE), Guard (5s damage reduction), and Rallying Light (4.5s healing over time). Q/W/E/R and clickable/tappable hotbar buttons cast them; cooldown masks, SP costs, combat numbers and colored area effects provide feedback. Potion use is on slot 1.
+- Added aggro, chase, spawn leash, post-combat regeneration and timed respawn for monsters. The Bramble Boar can rarely appear as a larger, high-HP mini-boss with a charge attack and a Moonbristle Charm drop.
+- Monsters drop original ground loot that auto-picks up near the player. Added a parchment inventory grid, useable Field Bread, weapon and armor equip slots, and derived combat stats for equipped gear.
+- Added the STR, AGI, VIT, INT, DEX and LUK character panel, derived HP/SP/attack/defense, skill ranks, level-up stat/skill points and a level cap of 15.
+- Added a short fade on defeat, village lantern respawn, 60% HP/50% SP recovery, and a small EXP penalty. HUD now shows live health, spirit, EXP, inventory, character and skill controls.
+- Added Playwright desktop and phone captures for Wickhollow, Inventory, Character, and Combat with a skill effect. Existing boot/title/login/select/create captures are refreshed too.
 
-## Phase 1.1 changes
+## Scope cuts
 
-- Replaced the procedural playable Wayfarer idle, walk, and attack atlases with generated hand-painted chibi sheets based on the included character reference. Each frame is cropped into a 256×256 cell with transparent head/side padding and a shared feet baseline. The sheets contain five authored views (S, SE, E, NE, N); SW, W, and NW are mirrored. Idle has 4 breathing frames, walk has 6 readable steps, and attack has 6 sword-swing poses.
-- Added a Wayfarer controller that selects all eight facings from movement direction and switches between idle, walk, and attack. Player input walks toward a clicked ground location or monster; collision checks stop movement at houses, trees, fences, and the stream.
-- Character select and create now render the real atlas in PixiJS. Previews cycle through eight directions; create-screen buttons play idle, walk, or attack. Hair style/color, skin tone, and cloak tint recolor the corresponding painted sprite palette and are saved with the character.
-- Replaced the flat game map with original generated painted terrain and a transparent prop atlas. The terrain is 5760×3840 (three 1920px view widths) with paths and a winding stream. Houses, trees, fences, a well, notice board, lanterns and flower patches are placed as painted, y-sorted Pixi sprites; the camera follows the player.
-- Updated desktop and phone screenshots to show a selected character with atlas animation and the visible player in the painted map.
-
-## Existing Phase 1 flow
-
-Boot, title, local guest login, three character slots, deletion confirmation, character creation, Wayfarer combat, NPC dialogue, starter errand, local persistence, and a responsive HUD remain in place. Three monster types and two NPCs are present. The starter errand is accept → defeat three meadow creatures → return to the elder and claim a reward.
-
-## Remaining placeholders / cuts
-
-- The Wayfarer still has only painted idle, walk, and attack sheets; skill, hit, die, and sit remain unused placeholders. NPCs have painted idle only. Monster hit frames use recolored painted poses, and die frames use progressively tilted/faded painted poses rather than a separately generated collapse sequence.
-- Monster idle/walk/hit/die sheets use five authored views; SW/W/NW mirror SE/E/NE. Monster aggro/leash behavior and rare boar spawn are not implemented. Defeated creatures respawn on a timer.
-- The water/house/tree collision is intentionally simple rather than a tile/navmesh system. The minimap remains decorative.
-- The four hotbar skills, stat/skill points, equipment visuals, loot drops, inventory grid, death/respawn, and full chat remain future work.
-- The day/night pass is a simple full-map tint with lantern halos; local shadow casting and map fireflies remain future work. The title scene retains its animated fireflies.
-- Login is local-only and the placeholder fixed-salt passphrase hash is not server authentication.
+- No trading, party play, multiplayer/server persistence, equipment comparison or drag/drop inventory. Progress is saved locally.
+- Equipment is represented by item names/derived stats rather than new paper-doll gear overlays. There is no separate accessory slot; the rare Moonbristle Charm currently occupies the armor slot and adds its listed bonuses.
+- Skill ranks scale damage/healing, but no branching skill tree or skill-specific point costs beyond one point per rank.
+- The mobile control surface supports tap-to-move and tap-to-cast; there is no virtual analog stick. The minimap remains decorative.
+- Day/night uses the Phase 1 map tint and lantern halos rather than dynamic per-object shadows. Monster collision and pathing are simple; no navmesh, knockback, status UI, or boss telegraph state machine.
 
 ## Validation
 
-- `npm run assets` regenerates padded character atlases and the painted Wickhollow map layers from the included generated source sheets.
-- `npm run screenshots` captures boot, title, login, character select, character create, and Wickhollow at 1920×1080 and 390×844.
-- `npm run build` and `npm test` pass.
+- `npm run assets` regenerates the painted Wayfarer action atlases as well as the actor and map outputs from included source art.
+- `npm run build` passes.
+- `npm test` passes (9 tests across two files), including equipment/stat derivation, skill SP/cooldown gates, skill damage, guard mitigation, level-up point/cap formulas, and healing-over-time bounds.
+- `npm run screenshots` captures eight screens at both 1920×1080 and 390×844 with Playwright; the last three show inventory, the character panel, and an active skill effect.
+
+## Earlier phase foundations
+
+- Phase 1.1 introduced the painted Wayfarer idle/walk/attack sheets and the 5760×3840 painted Wickhollow map with camera follow, y-sorted props and simple collision.
+- Phase 1.2 added painted Elder, Shopkeeper and monster sprites, parchment nameplates, the fading zone banner, and the smooth day/night tint with lantern glows. The title/login/character selection/creation flow remains in place.

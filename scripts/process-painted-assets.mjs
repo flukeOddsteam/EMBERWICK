@@ -9,6 +9,10 @@ const configs=[
   {move:'idle',file:`${root}/source/painted-idle-sheet.png`,cols:4,rows:5,frames:4,fps:6,loop:true},
   {move:'walk',file:`${root}/source/painted-walk-sheet.png`,cols:6,rows:5,frames:6,fps:10,loop:true},
   {move:'attack',file:`${root}/source/painted-attack-sheet.png`,cols:6,rows:5,frames:6,fps:12,loop:false},
+  {move:'skill',file:`${root}/source/painted-skill-sheet.png`,cols:6,rows:5,frames:6,fps:12,loop:false},
+  {move:'hit',file:`${root}/source/painted-hit-sheet.png`,cols:6,rows:5,frames:2,fps:10,loop:false},
+  {move:'die',file:`${root}/source/painted-die-sheet.png`,cols:6,rows:5,frames:5,fps:8,loop:false},
+  {move:'sit',file:`${root}/source/painted-sit-sheet.png`,cols:6,rows:5,frames:2,fps:4,loop:true},
 ];
 const W=256,H=256,BASE=238;
 await fs.mkdir(out,{recursive:true});
@@ -18,8 +22,12 @@ for(const c of configs){
   for(let row=0;row<c.rows;row++)for(let col=0;col<c.cols;col++){
     const left=Math.round(col*meta.width/c.cols),right=Math.round((col+1)*meta.width/c.cols),top=Math.round(row*meta.height/c.rows),bottom=Math.round((row+1)*meta.height/c.rows);
     const {data,info}=await sharp(c.file).extract({left,top,width:right-left,height:bottom-top}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-    // Remove isolated saturated scarlet matte pixels from the generated transparent cutout.
-    for(let i=0;i<data.length;i+=4){const [r,g,b]=data.subarray(i,i+3);if(r>175&&r>g*1.62&&r>b*1.52&&g<125)data[i+3]=0;}
+    // Strip a neutral matte only when it is connected to the cell edge, preserving pale painted highlights.
+    const seen=new Uint8Array(info.width*info.height),queue=new Int32Array(info.width*info.height);let head=0,tail=0;
+    const matte=i=>{const p=i*4,r=data[p],g=data[p+1],b=data[p+2];return data[p+3]>0&&Math.min(r,g,b)>214&&Math.max(r,g,b)-Math.min(r,g,b)<24};
+    const seed=i=>{if(!seen[i]&&matte(i)){seen[i]=1;queue[tail++]=i}};
+    for(let x=0;x<info.width;x++){seed(x);seed((info.height-1)*info.width+x)}for(let y=0;y<info.height;y++){seed(y*info.width);seed(y*info.width+info.width-1)}
+    while(head<tail){const i=queue[head++],x=i%info.width,y=(i/info.width)|0;data[i*4+3]=0;if(x)seed(i-1);if(x+1<info.width)seed(i+1);if(y)seed(i-info.width);if(y+1<info.height)seed(i+info.width)}
     const bounds=alphaBounds(data,info.width,info.height);if(!bounds)throw new Error(`Empty ${c.move} frame ${row},${col}`);
     cells.push({row,col,raw:data,width:info.width,height:info.height,bounds});
   }

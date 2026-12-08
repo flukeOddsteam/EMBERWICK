@@ -1,6 +1,6 @@
 {
   "frames": {
-    "sit_S_0": {
+    "wayfarer_sit_S_0": {
       "frame": {
         "x": 0,
         "y": 0,
@@ -20,7 +20,7 @@
         "h": 256
       }
     },
-    "sit_S_1": {
+    "wayfarer_sit_S_1": {
       "frame": {
         "x": 256,
         "y": 0,
@@ -40,7 +40,7 @@
         "h": 256
       }
     },
-    "sit_SE_0": {
+    "wayfarer_sit_SE_0": {
       "frame": {
         "x": 0,
         "y": 256,
@@ -60,7 +60,7 @@
         "h": 256
       }
     },
-    "sit_SE_1": {
+    "wayfarer_sit_SE_1": {
       "frame": {
         "x": 256,
         "y": 256,
@@ -80,7 +80,7 @@
         "h": 256
       }
     },
-    "sit_E_0": {
+    "wayfarer_sit_E_0": {
       "frame": {
         "x": 0,
         "y": 512,
@@ -100,7 +100,7 @@
         "h": 256
       }
     },
-    "sit_E_1": {
+    "wayfarer_sit_E_1": {
       "frame": {
         "x": 256,
         "y": 512,
@@ -120,7 +120,7 @@
         "h": 256
       }
     },
-    "sit_NE_0": {
+    "wayfarer_sit_NE_0": {
       "frame": {
         "x": 0,
         "y": 768,
@@ -140,7 +140,7 @@
         "h": 256
       }
     },
-    "sit_NE_1": {
+    "wayfarer_sit_NE_1": {
       "frame": {
         "x": 256,
         "y": 768,
@@ -160,7 +160,7 @@
         "h": 256
       }
     },
-    "sit_N_0": {
+    "wayfarer_sit_N_0": {
       "frame": {
         "x": 0,
         "y": 1024,
@@ -180,7 +180,7 @@
         "h": 256
       }
     },
-    "sit_N_1": {
+    "wayfarer_sit_N_1": {
       "frame": {
         "x": 256,
         "y": 1024,
@@ -200,7 +200,7 @@
         "h": 256
       }
     },
-    "sit_NW_0": {
+    "wayfarer_sit_NW_0": {
       "frame": {
         "x": 0,
         "y": 1280,
@@ -220,7 +220,7 @@
         "h": 256
       }
     },
-    "sit_NW_1": {
+    "wayfarer_sit_NW_1": {
       "frame": {
         "x": 256,
         "y": 1280,
@@ -240,7 +240,7 @@
         "h": 256
       }
     },
-    "sit_W_0": {
+    "wayfarer_sit_W_0": {
       "frame": {
         "x": 0,
         "y": 1536,
@@ -260,7 +260,7 @@
         "h": 256
       }
     },
-    "sit_W_1": {
+    "wayfarer_sit_W_1": {
       "frame": {
         "x": 256,
         "y": 1536,
@@ -280,7 +280,7 @@
         "h": 256
       }
     },
-    "sit_SW_0": {
+    "wayfarer_sit_SW_0": {
       "frame": {
         "x": 0,
         "y": 1792,
@@ -300,7 +300,7 @@
         "h": 256
       }
     },
-    "sit_SW_1": {
+    "wayfarer_sit_SW_1": {
       "frame": {
         "x": 256,
         "y": 1792,
@@ -323,96 +323,72 @@
   },
   "animations": {
     "S": [
-      "sit_S_0",
-      "sit_S_1"
+      "wayfarer_sit_S_0",
+      "wayfarer_sit_S_1"
     ],
     "SE": [
-      "sit_SE_0",
-      "sit_SE_1"
+      "wayfarer_sit_SE_0",
+      "wayfarer_sit_SE_1"
     ],
     "E": [
-      "sit_E_0",
-      "sit_E_1"
+      "wayfarer_sit_E_0",
+      "wayfarer_sit_E_1"
     ],
     "NE": [
-      "sit_NE_0",
-      "sit_NE_1"
+      "wayfarer_sit_NE_0",
+      "wayfarer_sit_NE_1"
     ],
     "N": [
-      "sit_N_0",
-      "sit_N_1"
+      "wayfarer_sit_N_0",
+      "wayfarer_sit_N_1"
     ],
     "NW": [
-      "sit_NW_0",
-      "sit_NW_1"
+      "wayfarer_sit_NW_0",
+      "wayfarer_sit_NW_1"
     ],
     "W": [
-      "sit_W_0",
-      "sit_W_1"
+      "wayfarer_sit_W_0",
+      "wayfarer_sit_W_1"
     ],
     "SW": [
-      "sit_SW_0",
-      "sit_SW_1"
+      "wayfarer_sit_SW_0",
+      "wayfarer_sit_SW_1"
     ]
   },
   "meta": {
+    "app": "EMBERWICK Original Sprite Pipeline",
+    "version": "1.0",
     "image": "sit.png",
+    "format": "RGBA8888",
     "size": {
       "w": 512,
       "h": 2048
     },
     "scale": "1",
-    "frameTags": [
-      {
-        "name": "S",
-        "from": 0,
-        "to": 1,
-        "direction": "forward"
-      },
-      {
-        "name": "SE",
-        "from": 2,
-        "to": 3,
-        "direction": "forward"
-      },
-      {
-        "name": "E",
-        "from": 4,
-        "to": 5,
-        "direction": "forward"
-      },
-      {
-        "name": "NE",
-        "from": 6,
-        "to": 7,
-        "direction": "forward"
-      },
-      {
-        "name": "N",
-        "from": 8,
-        "to": 9,
-        "direction": "forward"
-      },
-      {
-        "name": "NW",
-        "from": 10,
-        "to": 11,
-        "direction": "forward"
-      },
-      {
-        "name": "W",
-        "from": 12,
-        "to": 13,
-        "direction": "forward"
-      },
-      {
-        "name": "SW",
-        "from": 14,
-        "to": 15,
-        "direction": "forward"
-      }
-    ],
+    "frameSize": {
+      "w": 256,
+      "h": 256
+    },
+    "anchor": {
+      "x": 0.5,
+      "y": 0.92
+    },
     "fps": 4,
-    "loop": true
+    "loop": true,
+    "directions": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+    ],
+    "mirrored": {
+      "SW": "SE",
+      "W": "E",
+      "NW": "NE"
+    }
   }
 }

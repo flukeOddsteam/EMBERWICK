@@ -35,6 +35,12 @@ SKIP_TOON = {
     'bluebell-patch', 'meadow-flowers', 'fern', 'mushrooms', 'reeds', 'cattails',
 }
 INK = np.array([43, 33, 24], np.float32)  # warm dark brown outline
+THIN_OUTLINE_PROPS = {
+    'bush-small', 'bush-medium', 'bush-large', 'bush-flowering',
+    'grass-tuft', 'grass-tall', 'grass-yellow-flowers', 'clover',
+    'daisies-small', 'daisies-large', 'bluebell-patch', 'meadow-flowers',
+    'fern', 'mushrooms', 'reeds', 'cattails',
+}
 
 def backup(src_dir, dst_dir, pattern):
     os.makedirs(dst_dir, exist_ok=True)
@@ -109,7 +115,7 @@ def process_prop(name, src, height, out_path):
     target_h = int(min(720, max(im.height, height * 1.6)))
     if target_h > im.height:
         im = im.resize((round(im.width * target_h / im.height), target_h), Image.LANCZOS)
-    pad = need_pad(im, height)
+    pad = need_pad(im, height, name)
     canvas = Image.new('RGBA', (im.width + pad * 2, im.height + pad * 2))
     canvas.paste(im, (pad, pad))
     arr = np.array(canvas).astype(np.float32)
@@ -128,8 +134,9 @@ def process_prop(name, src, height, out_path):
     if name not in SKIP_TOON:
         rgb = toon_rgb(arr[..., :3], mask, k=10 if small else 16, smooth=7 if small else (15 if big else 11), blend=.65 if small else .74, line_lo=60 if small else (105 if big else 80), line_strength=.55 if not big else .45)
         arr[..., :3] = rgb
-    # constant on-screen outline: ~2.6px at display size (thinner for tiny plants)
-    disp_px = 2.0 if small else 2.8
+    # Phase 8: halve only the plant/bush silhouette halo. Keep the authored inner
+    # ink and leave architecture, trees and fences at the established weight.
+    disp_px = ((2.0 if small else 2.8) * 0.5) if name in THIN_OUTLINE_PROPS else (2.0 if small else 2.8)
     px = disp_px * canvas.height / max(1, height)
     arr = outline(arr, px)
     Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(out_path, optimize=True)
@@ -186,14 +193,15 @@ def round_cut_edges(im):
     arr[..., 3] *= keep
     return Image.fromarray(arr.astype(np.uint8))
 
-def need_pad(im, height):
+def need_pad(im, height, name):
     """Extra transparent margin only where the outline would not fit inside the image."""
     a = np.array(im)[..., 3] > 40
     ys, xs = np.nonzero(a)
     if not len(xs):
         return 0
     margin = min(xs.min(), ys.min(), im.width - 1 - xs.max(), im.height - 1 - ys.max())
-    r = int(round((2.0 if height < 60 else 2.8) * im.height / max(1, height))) + 2
+    disp_px = ((2.0 if height < 60 else 2.8) * 0.5) if name in THIN_OUTLINE_PROPS else (2.0 if height < 60 else 2.8)
+    r = int(round(disp_px * im.height / max(1, height))) + 2
     return max(0, r - margin)
 
 def process_tile(src, out_path, sat=1.25, bands=5):

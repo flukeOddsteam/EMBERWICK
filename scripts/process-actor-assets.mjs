@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
+import {segmentSheet} from './lib/segment-sheet.mjs';
 
 const dirs=['S','SE','E','NE','N','NW','W','SW'],sourceDirs=['S','SE','E','NE','N'];
 const actors=[
@@ -13,20 +14,9 @@ const W=256,H=256,BASE=238;
 const getBounds=(d,w,h)=>{let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>24){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return x1<0?null:{left:x0,top:y0,width:x1-x0+1,height:y1-y0+1}};
 
 for(const actor of actors){
- const meta=await sharp(actor.file).metadata(),cw=meta.width/6,ch=meta.height/5,source=new Map();
- for(let row=0;row<5;row++)for(let col=0;col<6;col++){
-  const left=Math.round(col*cw),top=Math.round(row*ch),width=Math.round((col+1)*cw)-left,height=Math.round((row+1)*ch)-top;
-  const {data,info}=await sharp(actor.file).extract({left,top,width,height}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-  // Generated sheets use a pale checker matte. Flood-fill only neutral matte connected to the cell edge.
-  const seen=new Uint8Array(info.width*info.height),queue=new Int32Array(info.width*info.height);let head=0,tail=0;
-  const matte=i=>{const p=i*4,r=data[p],g=data[p+1],b=data[p+2];return Math.min(r,g,b)>214&&Math.max(r,g,b)-Math.min(r,g,b)<24};
-  const seed=i=>{if(!seen[i]&&matte(i)){seen[i]=1;queue[tail++]=i}};
-  for(let x=0;x<info.width;x++){seed(x);seed((info.height-1)*info.width+x)}for(let y=0;y<info.height;y++){seed(y*info.width);seed(y*info.width+info.width-1)}
-  while(head<tail){const i=queue[head++],x=i%info.width,y=(i/info.width)|0;data[i*4+3]=0;if(x)seed(i-1);if(x+1<info.width)seed(i+1);if(y)seed(i-info.width);if(y+1<info.height)seed(i+info.width)}
-  const bounds=getBounds(data,info.width,info.height);if(!bounds)throw new Error(`${actor.id} empty frame ${row}/${col}`);
-  const cropped=await sharp(data,{raw:{width:info.width,height:info.height,channels:4}}).extract(bounds).resize({width:Math.max(1,Math.round(bounds.width*Math.min(204/bounds.width,210/bounds.height))),height:Math.max(1,Math.round(bounds.height*Math.min(204/bounds.width,210/bounds.height)))}).png().toBuffer();
-  source.set(`${sourceDirs[row]}_${col}`,cropped);
- }
+ const figures=await segmentSheet(actor.file,6,5),source=new Map();
+ for(const [key,f] of figures){const [row,col]=key.split('_').map(Number),s=Math.min(204/f.width,210/f.height);
+  source.set(`${sourceDirs[row]}_${col}`,await sharp(f.raw,{raw:{width:f.width,height:f.height,channels:4}}).resize({width:Math.max(1,Math.round(f.width*s)),height:Math.max(1,Math.round(f.height*s))}).png().toBuffer())}
   const files=actor.kind==='npc'?{idle:{frames:[0,1,4,5],fps:6,loop:true},talk:{frames:[1,2,3,4],fps:4,loop:true}}:{idle:{frames:[0,1,4,5],fps:6,loop:true},walk:{frames:[0,1,2,3,4,5],fps:10,loop:true},attack:{frames:[0,1,2,3,4,5],fps:12,loop:false},hit:{frames:[2,3],fps:12,loop:false},die:{frames:[1,2,3,4,5],fps:8,loop:false}};
  for(const [move,cfg] of Object.entries(files)){
   const outFrames=[],packed=[],frames={},animations={};

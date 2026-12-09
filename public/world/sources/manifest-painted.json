@@ -311,7 +311,7 @@
       "height": 340,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 29,
@@ -332,7 +332,7 @@
       "height": 440,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 37,
@@ -353,7 +353,7 @@
       "height": 380,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 25,
@@ -374,7 +374,7 @@
       "height": 480,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 30,
@@ -619,7 +619,12 @@
           "dy": -17
         }
       ],
-      "sway": 0
+      "sway": 0,
+      "hub": [
+        0.54,
+        0.26
+      ],
+      "bladesHeight": 270
     },
     "flower-cottage": {
       "file": "/world/props/flower-cottage.png",
@@ -647,7 +652,7 @@
       "height": 320,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 29,
@@ -668,7 +673,7 @@
       "height": 330,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 28,
@@ -689,7 +694,7 @@
       "height": 320,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 29,
@@ -710,7 +715,7 @@
       "height": 400,
       "anchor": [
         0.5,
-        0.94
+        0.958
       ],
       "footprint": {
         "rx": 33,

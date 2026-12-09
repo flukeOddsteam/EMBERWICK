@@ -386,9 +386,12 @@
       "SW"
     ],
     "mirrored": {
-      "SW": "SE",
-      "W": "E",
-      "NW": "NE"
+      "S": "SE",
+      "E": "SE",
+      "N": "NE",
+      "NW": "NE",
+      "W": "SE",
+      "SW": "SE"
     }
   }
 }

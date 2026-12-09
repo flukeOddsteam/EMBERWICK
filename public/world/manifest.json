@@ -14,10 +14,10 @@
   "props": {
     "grass-tuft": {
       "file": "/world/props/grass-tuft.png",
-      "height": 35,
+      "height": 34,
       "anchor": [
         0.5,
-        0.9229
+        0.94
       ],
       "footprint": {
         "rx": 7,
@@ -35,10 +35,10 @@
     },
     "grass-tall": {
       "file": "/world/props/grass-tall.png",
-      "height": 63,
+      "height": 60,
       "anchor": [
         0.5,
-        0.9219
+        0.94
       ],
       "footprint": {
         "rx": 13,
@@ -56,10 +56,10 @@
     },
     "grass-yellow-flowers": {
       "file": "/world/props/grass-yellow-flowers.png",
-      "height": 41,
+      "height": 40,
       "anchor": [
         0.5,
-        0.9241
+        0.94
       ],
       "footprint": {
         "rx": 8,
@@ -77,10 +77,10 @@
     },
     "clover": {
       "file": "/world/props/clover.png",
-      "height": 32,
+      "height": 30,
       "anchor": [
         0.5,
-        0.9124
+        0.94
       ],
       "footprint": {
         "rx": 7,
@@ -98,10 +98,10 @@
     },
     "daisies-small": {
       "file": "/world/props/daisies-small.png",
-      "height": 34,
+      "height": 32,
       "anchor": [
         0.5,
-        0.914
+        0.94
       ],
       "footprint": {
         "rx": 8,
@@ -119,10 +119,10 @@
     },
     "daisies-large": {
       "file": "/world/props/daisies-large.png",
-      "height": 47,
+      "height": 45,
       "anchor": [
         0.5,
-        0.9242
+        0.94
       ],
       "footprint": {
         "rx": 8,
@@ -140,10 +140,10 @@
     },
     "fern": {
       "file": "/world/props/fern.png",
-      "height": 52,
+      "height": 50,
       "anchor": [
         0.5,
-        0.9267
+        0.94
       ],
       "footprint": {
         "rx": 11,
@@ -161,10 +161,10 @@
     },
     "reeds": {
       "file": "/world/props/reeds.png",
-      "height": 56,
+      "height": 55,
       "anchor": [
         0.5,
-        0.9297
+        0.94
       ],
       "footprint": {
         "rx": 20,
@@ -182,10 +182,10 @@
     },
     "cattails": {
       "file": "/world/props/cattails.png",
-      "height": 86,
+      "height": 85,
       "anchor": [
         0.5,
-        0.9324
+        0.94
       ],
       "footprint": {
         "rx": 20,
@@ -203,10 +203,10 @@
     },
     "mushrooms": {
       "file": "/world/props/mushrooms.png",
-      "height": 34,
+      "height": 32,
       "anchor": [
         0.5,
-        0.9134
+        0.94
       ],
       "footprint": {
         "rx": 8,
@@ -224,10 +224,10 @@
     },
     "bush-small": {
       "file": "/world/props/bush-small.png",
-      "height": 56,
+      "height": 55,
       "anchor": [
         0.5,
-        0.9336
+        0.94
       ],
       "footprint": {
         "rx": 24,
@@ -245,10 +245,10 @@
     },
     "bush-medium": {
       "file": "/world/props/bush-medium.png",
-      "height": 82,
+      "height": 80,
       "anchor": [
         0.5,
-        0.9274
+        0.94
       ],
       "footprint": {
         "rx": 32,
@@ -266,10 +266,10 @@
     },
     "bush-large": {
       "file": "/world/props/bush-large.png",
-      "height": 113,
+      "height": 110,
       "anchor": [
         0.5,
-        0.9295
+        0.94
       ],
       "footprint": {
         "rx": 40,
@@ -287,10 +287,10 @@
     },
     "bush-flowering": {
       "file": "/world/props/bush-flowering.png",
-      "height": 73,
+      "height": 71,
       "anchor": [
         0.5,
-        0.9193
+        0.935
       ],
       "footprint": {
         "rx": 30,
@@ -829,10 +829,10 @@
     },
     "meadow-flowers": {
       "file": "/world/props/meadow-flowers.png",
-      "height": 42,
+      "height": 40,
       "anchor": [
         0.5,
-        0.9201
+        0.94
       ],
       "footprint": {
         "rx": 8,
@@ -850,10 +850,10 @@
     },
     "bluebell-patch": {
       "file": "/world/props/bluebell-patch.png",
-      "height": 42,
+      "height": 40,
       "anchor": [
         0.5,
-        0.9187
+        0.94
       ],
       "footprint": {
         "rx": 11,

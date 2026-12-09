@@ -1,8 +1,9 @@
+import {BASE_STATS as CHARACTER_BASE_STATS} from './save';
 export type StatKey='STR'|'AGI'|'VIT'|'INT'|'DEX'|'LUK';
 export type SkillId='shield'|'rally'|'guard'|'spin';
 export type EquipmentBonus={attack?:number;defense?:number;maxHp?:number;maxSp?:number};
 export type Stats=Record<StatKey,number>;
-export const BASE_STATS:Stats={STR:4,AGI:4,VIT:4,INT:3,DEX:4,LUK:2};
+export const BASE_STATS:Stats=CHARACTER_BASE_STATS;
 export const SKILLS:Record<SkillId,{labelTh:string;labelEn:string;cost:number;cooldown:number;range:number}>={
  shield:{labelTh:'โล่กระแทก',labelEn:'Shield Bash',cost:18,cooldown:5000,range:142},
  rally:{labelTh:'แสงนำทาง',labelEn:'Rallying Light',cost:22,cooldown:14000,range:0},

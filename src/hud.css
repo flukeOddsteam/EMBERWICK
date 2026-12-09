@@ -94,3 +94,52 @@
   .h2-chat{display:none}.h2-expline{width:300px}.h2-hot{gap:4px;padding:5px}.h2-key{width:44px;height:44px}.h2-key .painted-item-icon{width:30px;height:30px}.h2-key.empty,.h2-auto{display:none}
   .h2-bar{bottom:76px}.h2-menu{grid-template-columns:repeat(6,44px);bottom:8px;right:8px;gap:4px;padding:5px}.h2-menu small{display:none}.h2-ic{width:24px;height:24px}
 }
+
+/* Phase 10: dialogs remain readable, dismissible, and allow HUD panel switching. */
+#dialog-root{position:absolute;inset:0;z-index:12;pointer-events:none}
+.dialog-scrim{pointer-events:auto;background:rgba(19,32,31,.42);padding:16px;overflow:auto}
+.h2-menu{z-index:20}
+.dialog-card,.game-panel{position:relative;width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:30px 28px 22px;border:4px solid #302c24;border-radius:18px;background:linear-gradient(180deg,#fbf3df,#f1e3c2);color:#302c24;box-shadow:inset 0 0 0 4px #fbf3df,inset 0 0 0 7px rgba(189,134,59,.48),8px 10px 0 rgba(30,24,16,.5);font:600 16px 'Noto Sans Thai',system-ui,sans-serif}
+.dialog-card::after{content:"";position:absolute;inset:9px;z-index:0;border:1px dashed rgba(139,91,45,.48);border-radius:11px;pointer-events:none}
+.dialog-card>*{position:relative;z-index:1}
+.dialog-card h3{margin:4px 45px 14px 0;padding-bottom:10px;border-bottom:2px solid rgba(139,91,45,.28);font:800 26px 'Noto Sans Thai',system-ui,sans-serif;color:#49351f}
+.dialog-card p,.dialog-card .panel-note{font-size:17px;line-height:1.55;color:#594b38}
+.dialog-x{position:absolute;right:18px;top:16px;z-index:3;width:42px;height:42px;border:2px solid #302c24;border-radius:50%;background:#f5dba8;color:#302c24;font-size:28px;line-height:1;cursor:pointer}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.dialog-actions button{min-height:44px;padding:7px 16px;border:2px solid #302c24;border-radius:10px;background:#fff8e7;color:#44351f;font:800 15px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer}
+.dialog-actions button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.dialog-actions [data-accept],.dialog-actions [data-reward],.dialog-actions [data-buy]{background:linear-gradient(#ffd36b,#db9636)}
+.equip-row{align-items:center;padding:10px 12px;border-bottom:2px dashed rgba(139,91,45,.25);font-size:15px;color:#5e4b30}
+.equip-row b{font-size:15px;color:#302c24}
+.inventory-grid{gap:9px;margin:14px 0}
+.inventory-slot{min-width:0;min-height:112px;padding:8px 5px;background:linear-gradient(#fff9eb,#f1e3c2);border:2px solid #92754c;border-radius:11px;color:#302c24;box-shadow:inset 0 0 0 2px #fff9eb,2px 3px 0 rgba(48,44,36,.18)}
+.inventory-slot small{font:700 13px/1.25 'Noto Sans Thai',system-ui,sans-serif;color:#302c24;overflow-wrap:anywhere}
+.inventory-slot em{font:800 11px 'Noto Sans Thai',system-ui,sans-serif;color:#745126}
+.inventory-slot .inventory-icon{width:52px;height:52px}
+.inventory-slot.empty{background:rgba(191,166,122,.18);border:2px dashed rgba(105,83,50,.38);box-shadow:none}
+.h2-bar>.h2-expline{height:18px;width:min(640px,80vw)}
+.h2-exp{font-size:16px}
+@media(max-width:620px){
+ .dialog-scrim{place-items:start center;padding:10px;}
+ .dialog-card,.game-panel{width:100%;max-height:calc(100dvh - 20px);padding:24px 16px 16px;font-size:15px}
+ .dialog-card h3{font-size:22px;margin-right:40px}
+ .dialog-x{right:12px;top:10px;width:38px;height:38px}
+ .inventory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .inventory-slot{min-height:94px}
+ .inventory-slot small{font-size:12px}
+ .inventory-slot em{font-size:10px}
+ .h2-menu{z-index:20}
+}
+@media(min-width:621px){.game-hud{z-index:15}}
+@media(max-width:620px){.h2-right{width:130px}.h2-map{width:130px;min-width:0;padding:5px}.h2-maphead{gap:3px;padding:0 2px 4px;font-size:9px;white-space:nowrap}.h2-maphead b{font-size:12px}.h2-maphead span:first-of-type{padding:0 4px;font-size:8px}.h2-maphead #world-clock{font-size:8px}.h2-mapview{width:100%;height:90px}}
+
+/* Keep the portrait card clear of the minimap at narrow phone widths. */
+@media(max-width:620px){
+  .h2-card{left:46px;width:190px;padding:6px 6px 8px 42px}
+  .h2-card .hud-portrait{left:-40px;width:72px;height:72px}
+  .h2-name{gap:4px}.h2-name b{font-size:13px}.h2-name span{font-size:12px}
+  .h2-right{width:118px;right:6px}.h2-map{width:118px}
+}
+.menu-options{display:grid;gap:10px;margin:16px 0}
+.menu-options button{min-height:48px;padding:9px 14px;border:2px solid #302c24;border-radius:10px;background:linear-gradient(#fff9eb,#f1e3c2);color:#302c24;text-align:left;font:800 16px 'Noto Sans Thai',system-ui,sans-serif;cursor:pointer}
+.menu-options button:hover{background:linear-gradient(#ffe6a3,#e8bc66);transform:translateY(-1px)}

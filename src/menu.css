@@ -244,3 +244,27 @@
 .mk-create .mk-center{justify-content:flex-end;padding-bottom:10px}
 .mk-create .mk-side{align-self:stretch;display:flex;flex-direction:column}
 .mk-create #create-form{margin-top:auto}
+
+/* Phase 10: keep the character creator reachable at laptop and phone heights. */
+.mk-create .mk-side{min-height:0;max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+.mk-create .mk-namebox,.mk-create #create-form,.mk-create .mk-field{min-width:0;max-width:100%}
+.mk-create .mk-namebox input{min-width:0;width:100%}
+@media(max-height:800px) and (min-width:621px){
+ .mk-create .mk-stagewrap{padding-top:78px;padding-bottom:10px;gap:14px}
+ .mk-create .mk-side{max-height:calc(100dvh - 96px)}
+ .mk-create .mk-center{padding-bottom:0}
+ .mk-create .mk-pedestal{height:min(44vh,410px)}
+}
+@media(max-width:620px){
+ .mk-create .mk-stagewrap{position:fixed;inset:124px 8px 8px!important;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:8px!important;gap:8px}
+ .mk-create .mk-center{order:-1;flex:0 0 auto;justify-content:flex-start}
+ .mk-create .mk-pedestal{height:170px;flex:0 0 170px}
+ .mk-create .mk-side{display:flex;flex:0 0 auto;max-height:none;width:100%;padding:0 12px 14px;overflow:visible}
+ .mk-create .mk-side .mk-header{margin:6px 0;padding-left:56px}
+ .mk-create .mk-namebox{width:100%;gap:6px}
+ .mk-create .mk-namebox .mk-label{min-width:0;flex:1}
+ .mk-create .mk-namebox .mk-field{width:100%;min-width:0}
+ .mk-create .mk-namebox .mk-round{flex:0 0 48px;width:48px;height:48px}
+ .mk-create #create-form{margin-top:10px;width:100%}
+ .mk-create .mk-btn.primary{width:100%;white-space:normal}
+}

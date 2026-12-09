@@ -1,10 +1,11 @@
 import './style.css';
 import './menu.css';
 import './hud.css';
-import {localSave,saltedHash,validName,type CharacterProgress,type SaveData,type StatKey} from './save';
+import {localSave,saltedHash,validName,BASE_STATS,type CharacterProgress,type SaveData,type StatKey} from './save';
 import {WayfarerPreview} from './wayfarer-preview';
 import {hairColors} from './wayfarer-art';
 import {GameWorld} from './game-world';
+import {gameLanguage} from './locale';
 
 type Screen='boot'|'language'|'login'|'world'|'select'|'create'|'game';
 const LANG_KEY='emberwick.lang';
@@ -68,7 +69,8 @@ const TIPS=[
 ];
 function bootMarkup(){const tip=TIPS[Math.floor(Math.random()*TIPS.length)];return scene(`${logo()}<section class="mk-panel mk-loadcard">${BULB}<div class="col"><strong>${t('กำลังจุดตะเกียง…','Lighting the lanterns…')}</strong><div class="mk-progress sweep"><i></i></div><small>${t('รอสักครู่นะ','Just a moment')}</small></div></section><div class="mk-tip">💡 ${t(tip[0],tip[1])}</div>`,'mk-boot')}
 function languageMarkup(){const opt=(v:'th'|'en',name:string,sub:string)=>`<button type="button" class="mk-lang-opt ${pendingLang===v?'on':''}" data-lang="${v}">${name}<small>${sub}</small></button>`;return scene(`${logo()}<section class="mk-panel mk-lang"><h2>${pendingLang==='en'?'Choose your language':'เลือกภาษา'}</h2><p>เลือกภาษา · Choose your language</p><div class="mk-lang-grid">${opt('th','ไทย','Thai')}${opt('en','English','อังกฤษ')}</div><div class="mk-lang-foot"><span>${pendingLang==='en'?'♪ You can switch language any time from the top corner.':'♪ เปลี่ยนภาษาได้ตลอดจากมุมบนของหน้าจอ'}</span>${btn(pendingLang==='en'?'Start':'เริ่ม','lang-ok','primary')}</div></section>`)}
-function loginMarkup(){return scene(`<div class="mk-topbar"><span class="spacer"></span>${langBtn()}</div>${logo()}<section class="mk-panel mk-login"><div class="mk-login-intro"><div class="mk-login-copy">${header(t('ยินดีต้อนรับสู่ Wickhollow','Welcome to Wickhollow'),t('ตะเกียงดวงแรกรอคุณอยู่','The first lantern is waiting for you'))}</div><div id="login-preview" class="atlas-preview mk-login-preview" aria-label="ผู้พเนจร · Wayfarer preview"></div></div>
+function loginMarkup(){const canContinue=!!data.activeId&&data.characters.some(c=>c.id===data.activeId);return scene(`<div class="mk-topbar"><span class="spacer"></span>${langBtn()}</div>${logo()}<section class="mk-panel mk-login"><div class="mk-login-intro"><div class="mk-login-copy">${header(t('ยินดีต้อนรับสู่ Wickhollow','Welcome to Wickhollow'),t('ตะเกียงดวงแรกรอคุณอยู่','The first lantern is waiting for you'))}</div><div id="login-preview" class="atlas-preview mk-login-preview" aria-label="${t('ผู้พเนจร','Wayfarer')} preview"></div></div>
+${canContinue?`<button type="button" class="mk-btn primary wide" data-action="continue">${t('เดินทางต่อ','Continue')} · ${esc(data.characters.find(c=>c.id===data.activeId)!.name)}</button>`:''}
 <button type="button" class="mk-btn wide" data-action="guest"><span class="lead">${icon('user')}</span>${t('เล่นแบบผู้มาเยือน','Play as a guest')}</button>
 <p class="mk-fine">${t('ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้ ตั้งชื่อบัญชีด้านล่างเพื่อแยกเซฟของแต่ละคน','Progress is saved in this browser. Name an account below to keep saves apart.')}</p>
 <div class="mk-divider">${t('หรือตั้งชื่อบัญชี','or name an account')}</div>
@@ -85,7 +87,6 @@ function worldMarkup(){const n=data.characters.length;return scene(`<div class="
 <div class="mk-panel-foot">${btn(t('บัญชี','Account'),'back','sm','')}${btn(`${icon('out')}${t('ออกจากระบบ','Sign out')}`,'signout','sm')}</div></section>`)}
 
 const STAT_KEYS:StatKey[]=['STR','AGI','VIT','INT','DEX','LUK'];
-const BASE_STATS:Record<StatKey,number>={STR:8,AGI:5,VIT:7,INT:3,DEX:6,LUK:4};
 function radar(stats:Record<StatKey,number>){const max=Math.max(10,...Object.values(stats)),cx=60,cy=60,r=48;const pt=(i:number,v:number)=>{const a=-Math.PI/2+i*Math.PI/3;return `${(cx+Math.cos(a)*r*v).toFixed(1)},${(cy+Math.sin(a)*r*v).toFixed(1)}`};const ring=(v:number)=>STAT_KEYS.map((_,i)=>pt(i,v)).join(' ');return `<svg viewBox="0 0 120 120" aria-hidden="true">${[1,.66,.33].map(v=>`<polygon points="${ring(v)}" fill="${v===1?'#f6e7c4':'none'}" stroke="#b49d74" stroke-width="1.5"/>`).join('')}${STAT_KEYS.map((_,i)=>`<line x1="60" y1="60" x2="${pt(i,1).split(',')[0]}" y2="${pt(i,1).split(',')[1]}" stroke="#cdb98f" stroke-width="1"/>`).join('')}<polygon points="${STAT_KEYS.map((k,i)=>pt(i,Math.max(.08,stats[k]/max))).join(' ')}" fill="rgba(240,160,36,.55)" stroke="#a86a12" stroke-width="2"/>${STAT_KEYS.map((k,i)=>{const [x,y]=pt(i,1.2).split(',');return `<text x="${x}" y="${Number(y)+3}" text-anchor="middle" font-size="9" font-weight="800" fill="#302c24">${k}</text>`}).join('')}</svg>`}
 function statsOf(c:CharacterProgress){const s={...BASE_STATS,...(c.stats||{})} as Record<StatKey,number>;return s}
 function selectMarkup(){const chars=data.characters;const c=chars.find(x=>x.id===selected)||chars[0];if(c)selected=c.id;
@@ -143,7 +144,7 @@ function render(){
   if(screen==='create')void showPreview('create-preview',creation);
   if(screen==='select'){const c=data.characters.find(x=>x.id===selected)||data.characters[0];if(c)void showPreview('select-preview',lookFor(c))}
 }
-async function startGame(){if(!data.characters.length){setScreen('create');return}game=new GameWorld(data,save);await game.init()}
+async function startGame(){if(!data.characters.length){setScreen('create');return}game=new GameWorld(data,save,{onCharacterSelect:()=>setScreen('select'),onSignOut:()=>{data.activeId=null;save();setScreen('login')},onLanguageChange:()=>{const next=gameLanguage()==='en'?'th':'en';writeLang(next);english=next==='en';if(game){data.position={x:Math.round(game.pos.x),y:Math.round(game.pos.y)};data.worldMinutes=game.currentWorldMinutes()}save();sessionStorage.setItem('emberwick.resume-world','1');location.reload()}});await game.init()}
 function afterLogin(){selected=data.activeId||data.characters[0]?.id||'';setScreen('world')}
 
 app.addEventListener('click',async e=>{
@@ -157,12 +158,13 @@ app.addEventListener('click',async e=>{
     case 'language':english=!english;pendingLang=english?'en':'th';writeLang(pendingLang);render();break;
     case 'lang-ok':english=pendingLang==='en';writeLang(pendingLang);setScreen('login');break;
     case 'guest':{if(!validName(data.account||''))data.account=`Guest${Math.floor(1000+Math.random()*9000)}`;data.passwordHash=await saltedHash('guest');save();afterLogin();break}
+    case 'continue':{const c=data.characters.find(x=>x.id===data.activeId);if(c){selected=c.id;setScreen('game')}break}
     case 'world-go':setScreen(data.characters.length?'select':'create');break;
     case 'to-world':setScreen('world');break;
     case 'signout':setScreen('login');break;
     case 'back':setScreen(screen==='create'?(data.characters.length?'select':'world'):screen==='select'?'world':'login');break;
     case 'create':creation={gender:'หญิง',hair:0,hairColor:undefined,skin:0,tint:'#65754b'};setScreen('create');break;
-    case 'pick':selected=target.dataset.id||'';render();break;
+    case 'pick':selected=target.dataset.id||'';data.activeId=selected;save();render();break;
     case 'dice':{const input=document.querySelector<HTMLInputElement>('#charname');if(input){const taken=new Set(data.characters.map(c=>c.name));let n='';for(let i=0;i<20&&(!n||taken.has(n));i++)n=NAMES[Math.floor(Math.random()*NAMES.length)];input.value=n;input.focus()}break}
     case 'enter':if(data.characters.length){data.activeId=(data.characters.find(c=>c.id===selected)||data.characters[0]).id;save();setScreen('game')}break;
     case 'rename':{const c=data.characters.find(x=>x.id===selected);if(!c)break;const name=prompt(t('ชื่อใหม่ (2–16 ตัวอักษร)','New name (2–16 characters)'),c.name)?.trim();if(!name)break;if(!validName(name)){toast(t('ชื่อต้องมี 2–16 ตัวอักษร','Names need 2–16 characters'),true);break}if(data.characters.some(x=>x.id!==c.id&&x.name===name)){toast(t('ชื่อนี้มีตัวละครใช้แล้ว','Another Wayfarer already has that name'),true);break}c.name=name;save();render();toast(t('เปลี่ยนชื่อแล้ว','Renamed'));break}
@@ -176,8 +178,8 @@ app.addEventListener('submit',async e=>{
     if(!validName(name)){err.textContent=t('ชื่อต้องมี 2–16 ตัวอักษร ใช้ได้ทั้งไทยและอังกฤษ','Use 2–16 Thai or English characters');return}
     if(data.characters.some(c=>c.name===name)){err.textContent=t('มีผู้พเนจรชื่อนี้แล้ว','A Wayfarer already has this name');return}
     if(data.characters.length>=3){err.textContent=t('ช่องตัวละครเต็มแล้ว','All three slots are full');return}
-    const c:CharacterProgress={id:crypto.randomUUID(),name,level:1,exp:0,hp:99999,sp:99999,map:'Wickhollow',hair:creation.hair,hairColor:creation.hairColor,skin:creation.skin,tint:creation.tint,gender:creation.gender,quest:0,potions:3,created:Date.now(),stats:{STR:4,AGI:4,VIT:4,INT:3,DEX:4,LUK:2},statPoints:0,skillPoints:0,skillRanks:{shield:1,rally:1,guard:1,spin:1},weapon:'scout-blade',armor:'reed-vest'};
+    const c:CharacterProgress={id:crypto.randomUUID(),name,level:1,exp:0,hp:99999,sp:99999,map:'Wickhollow',hair:creation.hair,hairColor:creation.hairColor,skin:creation.skin,tint:creation.tint,gender:creation.gender,quest:0,questAccepted:false,questProgress:0,elderTalked:false,questClaimed:false,potions:3,created:Date.now(),stats:{...BASE_STATS},statPoints:0,skillPoints:0,skillRanks:{shield:1,rally:1,guard:1,spin:1},weapon:'scout-blade',armor:'reed-vest'};
     data.characters.push(c);data.activeId=c.id;selected=c.id;save();setScreen('select');toast(t('สร้างผู้พเนจรแล้ว','Wayfarer created'))}
 });
 
-if(import.meta.env.DEV&&new URLSearchParams(location.search).has('backdrop'))setScreen('game');else setScreen('boot');
+if(sessionStorage.getItem('emberwick.resume-world')==='1'){sessionStorage.removeItem('emberwick.resume-world');setScreen('game')}else if(import.meta.env.DEV&&new URLSearchParams(location.search).has('backdrop'))setScreen('game');else setScreen('boot');

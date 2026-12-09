@@ -13,7 +13,8 @@
     "assets": "node scripts/process-painted-assets.mjs && node scripts/process-map-assets.mjs && node scripts/process-actor-assets.mjs && node scripts/process-world-assets.mjs && node scripts/generate-wickhollow.mjs",
     "world:assets": "node scripts/process-world-assets.mjs && node scripts/generate-wickhollow.mjs",
     "map:validate": "node scripts/validate-map.mjs",
-    "screenshots": "node scripts/capture-screenshots.mjs"
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "test:phase10": "node scripts/phase-10-playwright.mjs"
   },
   "repository": {
     "type": "git",

@@ -5,6 +5,7 @@ import {localSave,saltedHash,validName,BASE_STATS,type CharacterProgress,type Sa
 import {WayfarerPreview} from './wayfarer-preview';
 import {hairColors} from './wayfarer-art';
 import {GameWorld} from './game-world';
+import {gameLanguage} from './locale';
 
 type Screen='boot'|'language'|'login'|'world'|'select'|'create'|'game';
 const LANG_KEY='emberwick.lang';
@@ -143,7 +144,7 @@ function render(){
   if(screen==='create')void showPreview('create-preview',creation);
   if(screen==='select'){const c=data.characters.find(x=>x.id===selected)||data.characters[0];if(c)void showPreview('select-preview',lookFor(c))}
 }
-async function startGame(){if(!data.characters.length){setScreen('create');return}game=new GameWorld(data,save);await game.init()}
+async function startGame(){if(!data.characters.length){setScreen('create');return}game=new GameWorld(data,save,{onCharacterSelect:()=>setScreen('select'),onSignOut:()=>{data.activeId=null;save();setScreen('login')},onLanguageChange:()=>{const next=gameLanguage()==='en'?'th':'en';writeLang(next);english=next==='en';if(game){data.position={x:Math.round(game.pos.x),y:Math.round(game.pos.y)};data.worldMinutes=game.currentWorldMinutes()}save();sessionStorage.setItem('emberwick.resume-world','1');location.reload()}});await game.init()}
 function afterLogin(){selected=data.activeId||data.characters[0]?.id||'';setScreen('world')}
 
 app.addEventListener('click',async e=>{
@@ -181,4 +182,4 @@ app.addEventListener('submit',async e=>{
     data.characters.push(c);data.activeId=c.id;selected=c.id;save();setScreen('select');toast(t('สร้างผู้พเนจรแล้ว','Wayfarer created'))}
 });
 
-if(import.meta.env.DEV&&new URLSearchParams(location.search).has('backdrop'))setScreen('game');else setScreen('boot');
+if(sessionStorage.getItem('emberwick.resume-world')==='1'){sessionStorage.removeItem('emberwick.resume-world');setScreen('game')}else if(import.meta.env.DEV&&new URLSearchParams(location.search).has('backdrop'))setScreen('game');else setScreen('boot');

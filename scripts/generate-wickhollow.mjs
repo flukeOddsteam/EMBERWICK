@@ -22,7 +22,7 @@ const smooth = (x, y, s) => { // value noise for organic edges
 // ---- landmarks ----
 export const riverX = y => 1880 + y * .56 + 135 * Math.sin(y / 570);   // must match createWaterOverlay()
 const plaza = {x: 1500, y: 2050, rx: 330, ry: 215};
-const bridgeY = 2060, bridgeX = Math.round(riverX(bridgeY));
+const bridgeY = 2115, bridgeX = Math.round(riverX(bridgeY));
 const roadY = x => 2060 - .03 * (x - 1830) + 90 * Math.sin((x - 1830) / 700) * Math.min(1, (x - 1830) / 500); // east road, from plaza edge
 const pond = {x: 1560, y: 2800, rx: 280, ry: 155};
 const houses = [
@@ -93,7 +93,7 @@ for (const a of [Math.PI * .22, Math.PI * .78, Math.PI * 1.22, Math.PI * 1.78]) 
 const fence = (x0, y, n, kind) => { add('fence-corner', x0 - 70, y, false, true); for (let i = 0; i < n; i++) add(kind, x0 + i * 150, y, false, true); add('fence-corner', x0 + n * 150 - 80, y, true, true) };
 fence(330, orchard.y0 - 110, 2, 'fence-woven');
 fence(2280, 1890, 1, 'fence-straight');
-add('bridge', bridgeX, bridgeY + 10, false, true);
+add('bridge', bridgeX, bridgeY, false, true);
 // lanterns along the road, alternating sides every ~460 px; two on the pond path
 let side = 1; for (let x = 2150; x < 4900; x += 460) { if (Math.abs(x - bridgeX) < 260) continue; add(side > 0 ? 'lantern-post' : 'lantern-curve', x, roadY(x) + side * 82, side < 0, true); side = -side }
 add('lantern-post', 1520, 2470, false, true); add('lantern-curve', 1430, pond.y - pond.ry - 50, true, true);

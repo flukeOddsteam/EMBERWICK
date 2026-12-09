@@ -14,10 +14,10 @@
   "props": {
     "grass-tuft": {
       "file": "/world/props/grass-tuft.png",
-      "height": 39,
+      "height": 35,
       "anchor": [
         0.5,
-        0.8828
+        0.9229
       ],
       "footprint": {
         "rx": 7,
@@ -35,10 +35,10 @@
     },
     "grass-tall": {
       "file": "/world/props/grass-tall.png",
-      "height": 67,
+      "height": 63,
       "anchor": [
         0.5,
-        0.8951
+        0.9219
       ],
       "footprint": {
         "rx": 13,
@@ -56,10 +56,10 @@
     },
     "grass-yellow-flowers": {
       "file": "/world/props/grass-yellow-flowers.png",
-      "height": 45,
+      "height": 41,
       "anchor": [
         0.5,
-        0.8916
+        0.9241
       ],
       "footprint": {
         "rx": 8,
@@ -77,10 +77,10 @@
     },
     "clover": {
       "file": "/world/props/clover.png",
-      "height": 30,
+      "height": 32,
       "anchor": [
         0.5,
-        0.8753
+        0.9124
       ],
       "footprint": {
         "rx": 7,
@@ -98,10 +98,10 @@
     },
     "daisies-small": {
       "file": "/world/props/daisies-small.png",
-      "height": 36,
+      "height": 34,
       "anchor": [
         0.5,
-        0.8865
+        0.914
       ],
       "footprint": {
         "rx": 8,
@@ -119,10 +119,10 @@
     },
     "daisies-large": {
       "file": "/world/props/daisies-large.png",
-      "height": 50,
+      "height": 47,
       "anchor": [
         0.5,
-        0.8988
+        0.9242
       ],
       "footprint": {
         "rx": 8,
@@ -140,10 +140,10 @@
     },
     "fern": {
       "file": "/world/props/fern.png",
-      "height": 55,
+      "height": 52,
       "anchor": [
         0.5,
-        0.9002
+        0.9267
       ],
       "footprint": {
         "rx": 11,
@@ -161,10 +161,10 @@
     },
     "reeds": {
       "file": "/world/props/reeds.png",
-      "height": 60,
+      "height": 56,
       "anchor": [
         0.5,
-        0.9036
+        0.9297
       ],
       "footprint": {
         "rx": 20,
@@ -182,10 +182,10 @@
     },
     "cattails": {
       "file": "/world/props/cattails.png",
-      "height": 92,
+      "height": 86,
       "anchor": [
         0.5,
-        0.9047
+        0.9324
       ],
       "footprint": {
         "rx": 20,
@@ -203,10 +203,10 @@
     },
     "mushrooms": {
       "file": "/world/props/mushrooms.png",
-      "height": 37,
+      "height": 34,
       "anchor": [
         0.5,
-        0.8848
+        0.9134
       ],
       "footprint": {
         "rx": 8,
@@ -224,10 +224,10 @@
     },
     "bush-small": {
       "file": "/world/props/bush-small.png",
-      "height": 60,
+      "height": 56,
       "anchor": [
         0.5,
-        0.9045
+        0.9336
       ],
       "footprint": {
         "rx": 24,
@@ -245,10 +245,10 @@
     },
     "bush-medium": {
       "file": "/world/props/bush-medium.png",
-      "height": 87,
+      "height": 82,
       "anchor": [
         0.5,
-        0.9047
+        0.9274
       ],
       "footprint": {
         "rx": 32,
@@ -266,10 +266,10 @@
     },
     "bush-large": {
       "file": "/world/props/bush-large.png",
-      "height": 117,
+      "height": 113,
       "anchor": [
         0.5,
-        0.912
+        0.9295
       ],
       "footprint": {
         "rx": 40,
@@ -287,10 +287,10 @@
     },
     "bush-flowering": {
       "file": "/world/props/bush-flowering.png",
-      "height": 76,
+      "height": 73,
       "anchor": [
         0.5,
-        0.9027
+        0.9193
       ],
       "footprint": {
         "rx": 30,
@@ -392,10 +392,10 @@
     },
     "flower-planter": {
       "file": "/world/props/flower-planter.png",
-      "height": 50,
+      "height": 47,
       "anchor": [
         0.5,
-        0.8972
+        0.9237
       ],
       "footprint": {
         "rx": 30,
@@ -407,10 +407,10 @@
     },
     "flower-barrel": {
       "file": "/world/props/flower-barrel.png",
-      "height": 50,
+      "height": 47,
       "anchor": [
         0.5,
-        0.8974
+        0.924
       ],
       "footprint": {
         "rx": 24,
@@ -422,10 +422,10 @@
     },
     "bridge": {
       "file": "/world/props/bridge.png",
-      "height": 198,
+      "height": 190,
       "anchor": [
         0.5,
-        0.9233
+        0.94
       ],
       "footprint": {
         "rx": 104,
@@ -437,10 +437,10 @@
     },
     "fence-straight": {
       "file": "/world/props/fence-straight.png",
-      "height": 87,
+      "height": 86,
       "anchor": [
         0.5,
-        0.903
+        0.9077
       ],
       "footprint": {
         "rx": 40,
@@ -452,10 +452,10 @@
     },
     "fence-corner": {
       "file": "/world/props/fence-corner.png",
-      "height": 87,
+      "height": 86,
       "anchor": [
         0.5,
-        0.9063
+        0.9077
       ],
       "footprint": {
         "rx": 30,
@@ -467,10 +467,10 @@
     },
     "stone-edging": {
       "file": "/world/props/stone-edging.png",
-      "height": 29,
+      "height": 25,
       "anchor": [
         0.5,
-        0.8698
+        0.9165
       ],
       "footprint": {
         "rx": 26,
@@ -482,10 +482,10 @@
     },
     "crate": {
       "file": "/world/props/crate.png",
-      "height": 57,
+      "height": 53,
       "anchor": [
         0.5,
-        0.903
+        0.933
       ],
       "footprint": {
         "rx": 22,
@@ -503,10 +503,10 @@
     },
     "barrel": {
       "file": "/world/props/barrel.png",
-      "height": 68,
+      "height": 64,
       "anchor": [
         0.5,
-        0.899
+        0.9255
       ],
       "footprint": {
         "rx": 20,
@@ -524,10 +524,10 @@
     },
     "shop-awning": {
       "file": "/world/props/shop-awning.png",
-      "height": 127,
+      "height": 122,
       "anchor": [
         0.5,
-        0.916
+        0.9311
       ],
       "footprint": {
         "rx": 40,
@@ -539,10 +539,10 @@
     },
     "crate-stack": {
       "file": "/world/props/crate-stack.png",
-      "height": 102,
+      "height": 96,
       "anchor": [
         0.5,
-        0.9111
+        0.937
       ],
       "footprint": {
         "rx": 34,
@@ -560,10 +560,10 @@
     },
     "elder-house": {
       "file": "/world/props/elder-house.png",
-      "height": 368,
+      "height": 360,
       "anchor": [
         0.5,
-        0.9702
+        0.98
       ],
       "footprint": {
         "rx": 97,
@@ -581,10 +581,10 @@
     },
     "shop-cottage": {
       "file": "/world/props/shop-cottage.png",
-      "height": 368,
+      "height": 360,
       "anchor": [
         0.5,
-        0.9702
+        0.98
       ],
       "footprint": {
         "rx": 97,
@@ -628,10 +628,10 @@
     },
     "flower-cottage": {
       "file": "/world/props/flower-cottage.png",
-      "height": 368,
+      "height": 360,
       "anchor": [
         0.5,
-        0.9702
+        0.98
       ],
       "footprint": {
         "rx": 97,
@@ -733,10 +733,10 @@
     },
     "fence-rail": {
       "file": "/world/props/fence-rail.png",
-      "height": 87,
+      "height": 86,
       "anchor": [
         0.5,
-        0.9043
+        0.9077
       ],
       "footprint": {
         "rx": 40,
@@ -748,10 +748,10 @@
     },
     "fence-woven": {
       "file": "/world/props/fence-woven.png",
-      "height": 87,
+      "height": 86,
       "anchor": [
         0.5,
-        0.9059
+        0.9077
       ],
       "footprint": {
         "rx": 40,
@@ -763,10 +763,10 @@
     },
     "notice-board": {
       "file": "/world/props/notice-board.png",
-      "height": 157,
+      "height": 150,
       "anchor": [
         0.5,
-        0.9213
+        0.94
       ],
       "footprint": {
         "rx": 34,
@@ -778,10 +778,10 @@
     },
     "well": {
       "file": "/world/props/well.png",
-      "height": 147,
+      "height": 140,
       "anchor": [
         0.5,
-        0.9195
+        0.94
       ],
       "footprint": {
         "rx": 40,
@@ -801,8 +801,8 @@
       "file": "/world/props/lantern-post.png",
       "height": 177,
       "anchor": [
-        0.5,
-        0.9231
+        0.3134,
+        0.8405
       ],
       "footprint": {
         "rx": 22,
@@ -814,10 +814,10 @@
     },
     "lantern-curve": {
       "file": "/world/props/lantern-curve.png",
-      "height": 177,
+      "height": 170,
       "anchor": [
-        0.5,
-        0.9231
+        0.1915,
+        0.8761
       ],
       "footprint": {
         "rx": 22,
@@ -829,10 +829,10 @@
     },
     "meadow-flowers": {
       "file": "/world/props/meadow-flowers.png",
-      "height": 44,
+      "height": 42,
       "anchor": [
         0.5,
-        0.896
+        0.9201
       ],
       "footprint": {
         "rx": 8,
@@ -850,10 +850,10 @@
     },
     "bluebell-patch": {
       "file": "/world/props/bluebell-patch.png",
-      "height": 44,
+      "height": 42,
       "anchor": [
         0.5,
-        0.896
+        0.9187
       ],
       "footprint": {
         "rx": 11,

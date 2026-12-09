@@ -19,10 +19,21 @@ ROOT = 'public/world'
 SRC_PROPS = f'{ROOT}/sources/painted-props'
 SRC_TILES = f'{ROOT}/sources/painted-tiles'
 SUBSTITUTE = {}
-CUT_PROPS = {'flower-barrel'}
+CUT_PROPS = set()
 # Phase 6 sources are already authored as flat, outlined cartoon art. Keep the shared
 # padding/alpha cleanup/outline pipeline, but skip the palette, blur and recolor pass.
-SKIP_TOON = {'oak-medium', 'oak-large', 'pine-medium', 'pine-large', 'tree-apple', 'tree-fruit', 'tree-blossom', 'tree-willow', 'windmill-house', 'windmill-blades'}
+SKIP_TOON = {
+    'oak-medium', 'oak-large', 'pine-medium', 'pine-large', 'tree-apple', 'tree-fruit', 'tree-blossom', 'tree-willow',
+    'windmill-house', 'windmill-blades',
+    # Phase 7 clean-cartoon architecture, props and vegetation; preserve authored colours.
+    'elder-house', 'shop-cottage', 'flower-cottage', 'shop-awning',
+    'well', 'notice-board', 'lantern-post', 'lantern-curve',
+    'fence-rail', 'fence-woven', 'fence-straight', 'fence-corner',
+    'crate', 'crate-stack', 'barrel', 'flower-planter', 'flower-barrel', 'bridge', 'stone-edging',
+    'bush-small', 'bush-medium', 'bush-large', 'bush-flowering',
+    'grass-tuft', 'grass-tall', 'grass-yellow-flowers', 'clover', 'daisies-small', 'daisies-large',
+    'bluebell-patch', 'meadow-flowers', 'fern', 'mushrooms', 'reeds', 'cattails',
+}
 INK = np.array([43, 33, 24], np.float32)  # warm dark brown outline
 
 def backup(src_dir, dst_dir, pattern):

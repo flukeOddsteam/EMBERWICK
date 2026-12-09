@@ -39,7 +39,7 @@ def kmeans_flatten(rgb, mask, k):
     q = centers[d.argmin(1)].reshape(rgb.shape)
     return q
 
-def toon_rgb(rgb, mask, k=14, sat=1.28, bands=4, blend=.72, line_strength=.55, smooth=9):
+def toon_rgb(rgb, mask, k=14, sat=1.28, bands=4, blend=.72, line_strength=.55, smooth=9, line_lo=60):
     rgb = rgb.astype(np.uint8)
     # 1. flatten brush texture but keep shapes
     sm = cv2.bilateralFilter(rgb, smooth, 60, 9)
@@ -60,7 +60,10 @@ def toon_rgb(rgb, mask, k=14, sat=1.28, bands=4, blend=.72, line_strength=.55, s
     lab = cv2.cvtColor(np.clip(q, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
     gx = cv2.Sobel(lab[..., 0], cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(lab[..., 0], cv2.CV_32F, 0, 1, ksize=3)
     mag = np.sqrt(gx * gx + gy * gy)
-    edge = np.clip((mag - 60) / 120, 0, 1) * line_strength
+    edge = np.clip((mag - line_lo) / 130, 0, 1) * line_strength
+    # ignore isolated specks: keep only line pixels that belong to a longer stroke
+    keep = cv2.morphologyEx((edge > .08).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    edge = edge * keep
     edge = cv2.GaussianBlur(edge, (3, 3), 0)
     out = out * (1 - edge[..., None]) + INK * edge[..., None]
     return np.clip(out, 0, 255)
@@ -99,7 +102,8 @@ def process_prop(name, src, height, out_path):
     mask = arr[..., 3] > 40
     # small grass/flowers: fewer colours, smaller blur so details survive
     small = height < 60
-    rgb = toon_rgb(arr[..., :3], mask, k=10 if small else 16, smooth=7 if small else 11, blend=.65 if small else .74)
+    big = height >= 200
+    rgb = toon_rgb(arr[..., :3], mask, k=10 if small else 16, smooth=7 if small else (15 if big else 11), blend=.65 if small else .74, line_lo=60 if small else (105 if big else 80), line_strength=.55 if not big else .45)
     arr[..., :3] = rgb
     # constant on-screen outline: ~2.6px at display size (thinner for tiny plants)
     disp_px = 2.0 if small else 2.8

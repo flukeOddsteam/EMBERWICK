@@ -422,14 +422,14 @@
     },
     "bridge": {
       "file": "/world/props/bridge.png",
-      "height": 110,
+      "height": 190,
       "anchor": [
         0.5,
         0.94
       ],
       "footprint": {
-        "rx": 60,
-        "ry": 20,
+        "rx": 104,
+        "ry": 35,
         "dy": 0
       },
       "blocks": [],

@@ -18,6 +18,8 @@ from PIL import Image
 ROOT = 'public/world'
 SRC_PROPS = f'{ROOT}/sources/painted-props'
 SRC_TILES = f'{ROOT}/sources/painted-tiles'
+SUBSTITUTE = {'oak-large': 'oak-medium'}
+CUT_PROPS = {'oak-large', 'oak-medium', 'flower-barrel'}
 INK = np.array([43, 33, 24], np.float32)  # warm dark brown outline
 
 def backup(src_dir, dst_dir, pattern):
@@ -85,6 +87,11 @@ def outline(img, px):
 
 def process_prop(name, src, height, out_path):
     im = Image.open(src).convert('RGBA')
+    if name in SUBSTITUTE:
+        # source was cropped too hard to rescue; use a mirrored sibling instead
+        im = round_cut_edges(Image.open(src.replace(name, SUBSTITUTE[name])).convert('RGBA')).transpose(Image.FLIP_LEFT_RIGHT)
+    elif name in CUT_PROPS:
+        im = round_cut_edges(im)
     target_h = int(min(720, max(im.height, height * 1.6)))
     if target_h > im.height:
         im = im.resize((round(im.width * target_h / im.height), target_h), Image.LANCZOS)
@@ -111,6 +118,57 @@ def process_prop(name, src, height, out_path):
     arr = outline(arr, px)
     Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(out_path, optimize=True)
     return canvas.size, pad
+
+def round_cut_edges(im):
+    """Some generated sources were cropped by their atlas cell, leaving canopies with dead-straight
+    edges that read as boxes once outlined. Replace each straight cut with a row of leafy bumps."""
+    arr = np.array(im).astype(np.float32)
+    a = arr[..., 3] > 128
+    ys, xs = np.nonzero(a)
+    if not len(xs):
+        return im
+    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    h, w = y1 - y0 + 1, x1 - x0 + 1
+    keep = np.ones(a.shape, np.float32)
+    rng = np.random.default_rng(len(xs))
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    def bumps(side):
+        if side in ('top',):
+            run = a[y0, x0:x1 + 1]; length = w
+        elif side == 'left':
+            run = a[y0:y1 + 1, x0]; length = h
+        else:
+            run = a[y0:y1 + 1, x1]; length = h
+        if run.mean() < 0.15:
+            return
+        idx = np.nonzero(run)[0]
+        lo, hi = idx.min() - 6, idx.max() + 6
+        depth = max(12, int(0.17 * min(h, w)))
+        r = depth * .62
+        band = np.zeros(a.shape, bool); allowed = np.zeros(a.shape, bool)
+        t = lo
+        while t <= hi:
+            rr = r * rng.uniform(.8, 1.15)
+            if side == 'top':
+                cx, cy = x0 + t, y0 + depth * rng.uniform(.72, 1.0)
+            elif side == 'left':
+                cx, cy = x0 + depth * rng.uniform(.72, 1.0), y0 + t
+            else:
+                cx, cy = x1 - depth * rng.uniform(.72, 1.0), y0 + t
+            allowed |= (xx - cx) ** 2 + (yy - cy) ** 2 <= rr * rr
+            t += rr * 1.5
+        if side == 'top':
+            band[y0:y0 + depth + 1, max(0, x0 + lo):x0 + hi + 1] = True
+        elif side == 'left':
+            band[max(0, y0 + lo):y0 + hi + 1, x0:x0 + depth + 1] = True
+        else:
+            band[max(0, y0 + lo):y0 + hi + 1, x1 - depth:x1 + 1] = True
+        keep[band & ~allowed] = 0  # band spans only the outer `depth` px, deeper canopy is untouched
+    for side in ('top', 'left', 'right'):
+        bumps(side)
+    keep = cv2.GaussianBlur(keep, (3, 3), 0)
+    arr[..., 3] *= keep
+    return Image.fromarray(arr.astype(np.uint8))
 
 def need_pad(im, height):
     """Extra transparent margin only where the outline would not fit inside the image."""
@@ -142,6 +200,9 @@ def main():
         shutil.copy2(manifest_path, original)
     manifest = json.load(open(original))
     props = manifest['props']
+    for k, v in SUBSTITUTE.items():
+        ax, ay = props[v].get('anchor', [0.5, 0.94])
+        props[k]['anchor'] = [round(1 - ax, 4), ay]
     pads = {}
     for src in sorted(glob.glob(f'{SRC_PROPS}/*.png')):
         name = os.path.basename(src)[:-4]

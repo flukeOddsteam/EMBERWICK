@@ -10,7 +10,7 @@ type Screen='boot'|'language'|'login'|'world'|'select'|'create'|'game';
 const LANG_KEY='emberwick.lang';
 let screen:Screen='boot';
 let english=readLang()==='en';
-let data:SaveData=localSave.load()||{account:'',characters:[],activeId:null,position:{x:1080,y:2100},inventory:['field-bread','scout-blade','reed-vest']};
+let data:SaveData=localSave.load()||{account:'',characters:[],activeId:null,position:{x:1500,y:2235},inventory:['field-bread','scout-blade','reed-vest']};
 let selected=data.activeId||data.characters[0]?.id||'';
 let game:GameWorld|null=null;
 let previewRig:WayfarerPreview|null=null;

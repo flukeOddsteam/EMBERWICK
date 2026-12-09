@@ -68,7 +68,7 @@ const TIPS=[
 ];
 function bootMarkup(){const tip=TIPS[Math.floor(Math.random()*TIPS.length)];return scene(`${logo()}<section class="mk-panel mk-loadcard">${BULB}<div class="col"><strong>${t('กำลังจุดตะเกียง…','Lighting the lanterns…')}</strong><div class="mk-progress sweep"><i></i></div><small>${t('รอสักครู่นะ','Just a moment')}</small></div></section><div class="mk-tip">💡 ${t(tip[0],tip[1])}</div>`,'mk-boot')}
 function languageMarkup(){const opt=(v:'th'|'en',name:string,sub:string)=>`<button type="button" class="mk-lang-opt ${pendingLang===v?'on':''}" data-lang="${v}">${name}<small>${sub}</small></button>`;return scene(`${logo()}<section class="mk-panel mk-lang"><h2>${pendingLang==='en'?'Choose your language':'เลือกภาษา'}</h2><p>เลือกภาษา · Choose your language</p><div class="mk-lang-grid">${opt('th','ไทย','Thai')}${opt('en','English','อังกฤษ')}</div><div class="mk-lang-foot"><span>${pendingLang==='en'?'♪ You can switch language any time from the top corner.':'♪ เปลี่ยนภาษาได้ตลอดจากมุมบนของหน้าจอ'}</span>${btn(pendingLang==='en'?'Start':'เริ่ม','lang-ok','primary')}</div></section>`)}
-function loginMarkup(){return scene(`<div class="mk-topbar"><span class="spacer"></span>${langBtn()}</div>${logo()}<section class="mk-panel mk-login">${header(t('ยินดีต้อนรับสู่ Wickhollow','Welcome to Wickhollow'),t('ตะเกียงดวงแรกรอคุณอยู่','The first lantern is waiting for you'))}
+function loginMarkup(){return scene(`<div class="mk-topbar"><span class="spacer"></span>${langBtn()}</div>${logo()}<section class="mk-panel mk-login"><div class="mk-login-intro"><div class="mk-login-copy">${header(t('ยินดีต้อนรับสู่ Wickhollow','Welcome to Wickhollow'),t('ตะเกียงดวงแรกรอคุณอยู่','The first lantern is waiting for you'))}</div><div id="login-preview" class="atlas-preview mk-login-preview" aria-label="ผู้พเนจร · Wayfarer preview"></div></div>
 <button type="button" class="mk-btn wide" data-action="guest"><span class="lead">${icon('user')}</span>${t('เล่นแบบผู้มาเยือน','Play as a guest')}</button>
 <p class="mk-fine">${t('ความคืบหน้าบันทึกไว้ในเบราว์เซอร์นี้ ตั้งชื่อบัญชีด้านล่างเพื่อแยกเซฟของแต่ละคน','Progress is saved in this browser. Name an account below to keep saves apart.')}</p>
 <div class="mk-divider">${t('หรือตั้งชื่อบัญชี','or name an account')}</div>
@@ -133,12 +133,13 @@ ${look}
 function setScreen(next:Screen){screen=next;if(previewRig){previewRig.destroy();previewRig=null}if(next!=='game'&&game){game.destroy();game=null}render()}
 function toast(message:string,bad=false){document.querySelector('.mk-toast')?.remove();const el=document.createElement('div');el.className=`mk-toast ${bad?'bad':''}`;el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
 function lookFor(c:any){return {hair:c.hair??0,hairColor:c.hairColor,skin:c.skin??0,tint:c.tint??'#65754b'}}
-async function showPreview(id:string,look:any){const host=document.getElementById(id);if(!host)return;const scale=.92;previewRig=await WayfarerPreview.mount(host,look,scale,false)}
+async function showPreview(id:string,look:any,scale=.92){const host=document.getElementById(id);if(!host)return;const liveScale=host.closest('.mk-pedestal')&&innerWidth<=620?Math.min(scale,.48):scale;previewRig=await WayfarerPreview.mount(host,look,liveScale,false)}
 function render(){
   clearTimeout(stageTimer);
   if(screen==='boot'){app.innerHTML=bootMarkup();stageTimer=window.setTimeout(()=>setScreen(readLang()?'login':'language'),1400);return}
   if(screen==='game'){app.innerHTML=`<div class="game-shell"><div class="game-stage" id="pixi"></div><div class="game-hud" id="hud"></div><div id="dialog-root"></div></div>`;void startGame();return}
   app.innerHTML=screen==='language'?languageMarkup():screen==='login'?loginMarkup():screen==='world'?worldMarkup():screen==='select'?selectMarkup():createMarkup();
+  if(screen==='login'){const saved=data.characters[0];void showPreview('login-preview',saved?lookFor(saved):creation,.58)}
   if(screen==='create')void showPreview('create-preview',creation);
   if(screen==='select'){const c=data.characters.find(x=>x.id===selected)||data.characters[0];if(c)void showPreview('select-preview',lookFor(c))}
 }

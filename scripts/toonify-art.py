@@ -18,8 +18,11 @@ from PIL import Image
 ROOT = 'public/world'
 SRC_PROPS = f'{ROOT}/sources/painted-props'
 SRC_TILES = f'{ROOT}/sources/painted-tiles'
-SUBSTITUTE = {'oak-large': 'oak-medium'}
-CUT_PROPS = {'oak-large', 'oak-medium', 'flower-barrel'}
+SUBSTITUTE = {}
+CUT_PROPS = {'flower-barrel'}
+# Phase 6 sources are already authored as flat, outlined cartoon art. Keep the shared
+# padding/alpha cleanup/outline pipeline, but skip the palette, blur and recolor pass.
+SKIP_TOON = {'oak-medium', 'oak-large', 'pine-medium', 'pine-large', 'tree-apple', 'tree-fruit', 'tree-blossom', 'tree-willow', 'windmill-house', 'windmill-blades'}
 INK = np.array([43, 33, 24], np.float32)  # warm dark brown outline
 
 def backup(src_dir, dst_dir, pattern):
@@ -110,8 +113,10 @@ def process_prop(name, src, height, out_path):
     # small grass/flowers: fewer colours, smaller blur so details survive
     small = height < 60
     big = height >= 200
-    rgb = toon_rgb(arr[..., :3], mask, k=10 if small else 16, smooth=7 if small else (15 if big else 11), blend=.65 if small else .74, line_lo=60 if small else (105 if big else 80), line_strength=.55 if not big else .45)
-    arr[..., :3] = rgb
+    arr[arr[..., 3] < 24] = 0
+    if name not in SKIP_TOON:
+        rgb = toon_rgb(arr[..., :3], mask, k=10 if small else 16, smooth=7 if small else (15 if big else 11), blend=.65 if small else .74, line_lo=60 if small else (105 if big else 80), line_strength=.55 if not big else .45)
+        arr[..., :3] = rgb
     # constant on-screen outline: ~2.6px at display size (thinner for tiny plants)
     disp_px = 2.0 if small else 2.8
     px = disp_px * canvas.height / max(1, height)
@@ -200,9 +205,6 @@ def main():
         shutil.copy2(manifest_path, original)
     manifest = json.load(open(original))
     props = manifest['props']
-    for k, v in SUBSTITUTE.items():
-        ax, ay = props[v].get('anchor', [0.5, 0.94])
-        props[k]['anchor'] = [round(1 - ax, 4), ay]
     pads = {}
     for src in sorted(glob.glob(f'{SRC_PROPS}/*.png')):
         name = os.path.basename(src)[:-4]

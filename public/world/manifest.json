@@ -308,10 +308,10 @@
     },
     "oak-medium": {
       "file": "/world/props/oak-medium.png",
-      "height": 348,
+      "height": 340,
       "anchor": [
         0.5,
-        0.9305
+        0.958
       ],
       "footprint": {
         "rx": 29,
@@ -329,10 +329,10 @@
     },
     "oak-large": {
       "file": "/world/props/oak-large.png",
-      "height": 448,
+      "height": 441,
       "anchor": [
         0.5,
-        0.9326
+        0.9567
       ],
       "footprint": {
         "rx": 37,
@@ -350,10 +350,10 @@
     },
     "pine-medium": {
       "file": "/world/props/pine-medium.png",
-      "height": 388,
+      "height": 380,
       "anchor": [
         0.5,
-        0.9315
+        0.958
       ],
       "footprint": {
         "rx": 25,
@@ -371,10 +371,10 @@
     },
     "pine-large": {
       "file": "/world/props/pine-large.png",
-      "height": 488,
+      "height": 480,
       "anchor": [
         0.5,
-        0.9328
+        0.958
       ],
       "footprint": {
         "rx": 30,
@@ -422,10 +422,10 @@
     },
     "bridge": {
       "file": "/world/props/bridge.png",
-      "height": 202,
+      "height": 198,
       "anchor": [
         0.5,
-        0.9145
+        0.9233
       ],
       "footprint": {
         "rx": 104,
@@ -602,10 +602,10 @@
     },
     "windmill-house": {
       "file": "/world/props/windmill-house.png",
-      "height": 388,
+      "height": 380,
       "anchor": [
         0.5,
-        0.9707
+        0.98
       ],
       "footprint": {
         "rx": 97,
@@ -619,7 +619,12 @@
           "dy": -17
         }
       ],
-      "sway": 0
+      "sway": 0,
+      "hub": [
+        0.54,
+        0.26
+      ],
+      "bladesHeight": 270
     },
     "flower-cottage": {
       "file": "/world/props/flower-cottage.png",
@@ -644,10 +649,10 @@
     },
     "tree-apple": {
       "file": "/world/props/tree-apple.png",
-      "height": 328,
+      "height": 320,
       "anchor": [
         0.5,
-        0.9299
+        0.958
       ],
       "footprint": {
         "rx": 29,
@@ -665,10 +670,10 @@
     },
     "tree-blossom": {
       "file": "/world/props/tree-blossom.png",
-      "height": 338,
+      "height": 330,
       "anchor": [
         0.5,
-        0.9302
+        0.958
       ],
       "footprint": {
         "rx": 28,
@@ -686,10 +691,10 @@
     },
     "tree-fruit": {
       "file": "/world/props/tree-fruit.png",
-      "height": 328,
+      "height": 320,
       "anchor": [
         0.5,
-        0.9299
+        0.958
       ],
       "footprint": {
         "rx": 29,
@@ -707,10 +712,10 @@
     },
     "tree-willow": {
       "file": "/world/props/tree-willow.png",
-      "height": 408,
+      "height": 400,
       "anchor": [
         0.5,
-        0.9319
+        0.958
       ],
       "footprint": {
         "rx": 33,

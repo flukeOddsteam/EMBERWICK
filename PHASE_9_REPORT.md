@@ -1,65 +1,140 @@
-# เฟส 9 — วาดผู้พเนจรใหม่
+# เฟส 9.1 — แก้สเกลและดีไซน์ผู้พเนจร
 
-## สิ่งที่เปลี่ยน
+## แก้ไขแล้ว
 
-- วาดแผ่นอ้างอิงและชีตต้นฉบับทั้ง 7 ท่าใหม่ให้เป็นภาพการ์ตูนเส้นหนาสีน้ำตาลเข้ม เงาเซล 3–4 โทน และสีอิ่มขึ้น โดยคงตัวละครหมวกหนัง เครื่องรางโคม เสื้อคลุมเขียว โล่ไม้ และดาบสั้น
-- คงขนาดภาพ กริด จำนวนเฟรม ชื่อแอตลาส และจุดยึดเท้าเดิม วาดทิศ S/SE/E/NE/N และให้ตัวประมวลผลกลับด้าน SW/W/NW
-- ปรับสีพื้นของผม ผิว และเสื้อคลุมให้เข้ากับกฎ recolor ตามเฉดแนวตั้งของเกม อุปกรณ์และหมวกยังคงใช้สีของตนเอง
-- เพิ่มภาพเทียบก่อน/หลังครบทุกท่าและทิศ, ชีตทดสอบสี 3 แบบ, ภาพหน้าเลือกตัวละคร และภาพหมู่บ้านที่ผู้พเนจรอยู่ข้าง NPC
+- วาดชีตอ้างอิงและ source sheets ใหม่ให้ตรงกัน: หมวกหนังนิ่มสีน้ำตาล ไม่มีเขา/ห่วงโลหะ, ผมบ๊อบสีน้ำตาลเข้มทรงเดิมทุกเฟรม, โคมอำพันดวงเล็กห้อยจากเข็มขัด, เสื้อคลุมเขียว โล่ไม้ และดาบสั้น
+- ปรับทุกเฟรมลงในขนาดภาพและกริด source เดิม พร้อมกำหนดความสูงภาพจริงร่วมกันต่อท่า ก่อนเรียกตัวแพ็กเกอร์ ซึ่งยังใช้สเกลร่วมของแต่ละท่าแทนการเติมแต่ละ cell ให้เต็มแยกกัน
+- ปรับเฟรมเดินที่เคยกระโดดจาก 284–317 px ให้คงที่ 318 px ในทุกทิศ พร้อมคงการขยับเท้าและ bob เล็กน้อย
+- รักษาการยุบตัวตามท่าล้มไว้เป็นการเปลี่ยนรูปทรงโดยเจตนา เฟรมล้มที่ 4–5 จึงเตี้ยลงตามลำดับ
+- สร้าง contact sheets ก่อน/หลังใหม่ครบ 7 ท่าและ 8 ทิศ รวมถึงภาพเลือกตัวละคร หมู่บ้าน และการทดสอบ recolor 3 ลุค
 
-## แอตลาส
+## ตรวจวัดความสูงที่มองเห็น
 
-| ท่า | เฟรมต่อทิศ | ขนาด cell |
-|---|---:|---:|
-| ยืน / Idle | 4 | 400×360 |
-| เดิน / Walk | 6 | 400×360 |
-| โจมตี / Attack | 6 | 480×420 |
-| ใช้สกิล / Skill | 6 | 480×420 |
-| ถูกโจมตี / Hit | 2 | 400×360 |
-| ล้ม / Die | 5 | 400×360 |
-| นั่ง / Sit | 2 | 400×360 |
+วัดจาก alpha ที่มากกว่า 24 ภายในทุก frame cell ของ atlas ที่แพ็กแล้ว; ตัวเลขเป็นพิกเซล ไม่รวมขนาด cell โปร่งใส รอบนี้เฟรมเดิน E ได้ 318, 318, 318, 318, 318, 318 px แทน 284, 286, 287, 286, 317, 287 px. ความต่างของแต่ละท่าไม่เกิน 4% ยกเว้นช่วงตัวละครล้มซึ่งเป็นท่าที่ตั้งใจย่อตัว
+
+### ยืน / Idle — 318–318 px visible, spread 0.0%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 318, 318, 318 |
+| SE | 318, 318, 318, 318 |
+| E | 318, 318, 318, 318 |
+| NE | 318, 318, 318, 318 |
+| N | 318, 318, 318, 318 |
+| NW | 318, 318, 318, 318 |
+| W | 318, 318, 318, 318 |
+| SW | 318, 318, 318, 318 |
+
+### เดิน / Walk — 318–318 px visible, spread 0.0%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 318, 318, 318, 318, 318 |
+| SE | 318, 318, 318, 318, 318, 318 |
+| E | 318, 318, 318, 318, 318, 318 |
+| NE | 318, 318, 318, 318, 318, 318 |
+| N | 318, 318, 318, 318, 318, 318 |
+| NW | 318, 318, 318, 318, 318, 318 |
+| W | 318, 318, 318, 318, 318, 318 |
+| SW | 318, 318, 318, 318, 318, 318 |
+
+### โจมตี / Attack — 316–318 px visible, spread 0.6%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 317, 318, 318, 318, 318 |
+| SE | 318, 318, 318, 318, 318, 318 |
+| E | 316, 318, 316, 316, 318, 318 |
+| NE | 318, 318, 317, 318, 318, 318 |
+| N | 318, 318, 318, 318, 316, 318 |
+| NW | 318, 318, 317, 318, 318, 318 |
+| W | 316, 318, 316, 316, 318, 318 |
+| SW | 318, 318, 318, 318, 318, 318 |
+
+### ใช้สกิล / Skill — 318–318 px visible, spread 0.0%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 318, 318, 318, 318, 318 |
+| SE | 318, 318, 318, 318, 318, 318 |
+| E | 318, 318, 318, 318, 318, 318 |
+| NE | 318, 318, 318, 318, 318, 318 |
+| N | 318, 318, 318, 318, 318, 318 |
+| NW | 318, 318, 318, 318, 318, 318 |
+| W | 318, 318, 318, 318, 318, 318 |
+| SW | 318, 318, 318, 318, 318, 318 |
+
+### ถูกโจมตี / Hit — 318–318 px visible, spread 0.0%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 318 |
+| SE | 318, 318 |
+| E | 318, 318 |
+| NE | 318, 318 |
+| N | 318, 318 |
+| NW | 318, 318 |
+| W | 318, 318 |
+| SW | 318, 318 |
+
+### ล้ม / Die — 212–318 px visible, spread 33.3%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 318, 317, 248, 212 |
+| SE | 318, 317, 316, 250, 212 |
+| E | 318, 318, 316, 248, 212 |
+| NE | 318, 318, 316, 250, 212 |
+| N | 318, 318, 318, 250, 212 |
+| NW | 318, 318, 316, 250, 212 |
+| W | 318, 318, 316, 248, 212 |
+| SW | 318, 317, 316, 250, 212 |
+
+### นั่ง / Sit — 317–318 px visible, spread 0.3%
+
+| Direction | Frame heights (px) |
+|---|---|
+| S | 318, 318 |
+| SE | 318, 317 |
+| E | 318, 318 |
+| NE | 318, 318 |
+| N | 318, 318 |
+| NW | 318, 318 |
+| W | 318, 318 |
+| SW | 318, 317 |
+
 
 ## ตรวจสอบ
 
-- `node scripts/process-painted-assets.mjs` — ผ่าน สร้างครบ 8 ทิศตามจำนวนเฟรมเดิม
+- `node scripts/process-painted-assets.mjs` — ผ่าน; ชื่อเฟรม, cell sizes, anchor 0.5/0.92, จำนวนเฟรม และ 5 ทิศที่วาดคงเดิม
 - `npm run build` — ผ่าน
 - `npm test` — ผ่าน 9/9
-- `npm run map:validate` — ผ่าน: 625 props, 289 collision footprints, จุดเกิดเชื่อมถึง meadow
-- ทดสอบ recolor ใน preview จริงสามชุดสี โดยจัดทิศผู้พเนจรให้ตรงกันก่อนบันทึกภาพใน `docs/screenshots/phase-9/recolor-looks/`
+- `npm run map:validate` — ผ่าน
+- ทดสอบหน้า create ด้วย 3 ชุดสีจริง โดยหมุนกลับทิศเดียวกันก่อนจับภาพเพื่อยืนยันผม ผิว และเสื้อคลุมเปลี่ยนสีได้
 
-## สิ่งที่ยังไม่เสร็จ
+## ไฟล์ภาพ
 
-ไม่มีรายการที่ตัดออกจากขอบเขตเฟสนี้
+- `docs/screenshots/phase-9/before/` และ `after/` — contact sheets ครบทุกท่า/ทิศ
+- `docs/screenshots/phase-9/recolor-test-sheet.png` และ `recolor-looks/` — ทดสอบสี 3 ลุค
+- `docs/screenshots/phase-9/character-select-desktop.png`
+- `docs/screenshots/phase-9/village-wayfarer-npcs-desktop.png`
 
-# Phase 9 — Cartoon Wayfarer repaint
+# Phase 9.1 — Wayfarer scale and design fixes
 
 ## Changes
 
-- Repainted the reference sheet and all seven move sheets in a crisp cartoon style with a bold warm-dark outline, 3–4 tone cel shading and a more saturated palette. The design keeps the leather cap, lantern charm, green cloak, wooden shield and short sword.
-- Preserved image dimensions, grids, frame counts, atlas names and foot anchors. S/SE/E/NE/N are authored; the processor mirrors SW/W/NW.
-- Tuned the hair, skin and cloak base colors for the game’s vertical-band hue recolor rules while keeping the cap and equipment in distinct colors.
-- Added before/after contact sheets for every move and facing, a three-look recolor comparison, a character-select screenshot, and a village screenshot with the Wayfarer beside NPCs.
-
-## Atlases
-
-| Move | Frames per facing | Cell size |
-|---|---:|---:|
-| Idle | 4 | 400×360 |
-| Walk | 6 | 400×360 |
-| Attack | 6 | 480×420 |
-| Skill | 6 | 480×420 |
-| Hit | 2 | 400×360 |
-| Die | 5 | 400×360 |
-| Sit | 2 | 400×360 |
+- Repainted the reference and source sheets to one consistent design: a soft brown leather cap with no horns or metal loop, the same dark chestnut bob in every frame, a small amber lantern hanging from the belt, a green cloak, wooden shield and short sword.
+- Kept the original source canvas dimensions and grid. Set a common visible silhouette height per move before packing, so the packer retains its shared move scale instead of filling each cell independently.
+- Removed the walk-cycle size pop: all walk facings and frames now measure 318px high. The former E sequence was 284, 286, 287, 286, 317, 287px.
+- Retained intentional collapse in the final die poses; those are listed as the only move with a height spread above 4%.
+- Regenerated all after contact sheets, character-select and village screenshots, and the three-look recolor comparison.
 
 ## Verification
 
-- `node scripts/process-painted-assets.mjs` — passed; all 8 directions repacked with the existing frame counts.
+- `node scripts/process-painted-assets.mjs` — passed; names, cell sizes, 0.5/0.92 anchor, frame counts and five authored facings remain unchanged.
 - `npm run build` — passed.
 - `npm test` — passed, 9/9.
-- `npm run map:validate` — passed: 625 props, 289 blocking footprints, spawn reaches meadow.
-- The recolor test uses live character-create previews in three looks, returning the turntable to the same facing before capture. Individual screenshots are in `docs/screenshots/phase-9/recolor-looks/`.
+- `npm run map:validate` — passed.
+- Tested three live character-create recolor looks, returning the turntable to the same facing before capture.
 
-## Cuts
-
-None.
+The full per-frame visible-height table above lists all moves and directions. Idle, walk, skill, hit, attack and sit remain within 4%; die intentionally contracts through its collapse frames.

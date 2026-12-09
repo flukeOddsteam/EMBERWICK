@@ -1,0 +1,868 @@
+{
+  "version": 1,
+  "style": "Original Wickhollow storybook gouache",
+  "decals": [
+    {
+      "kind": "grass-fringe",
+      "file": "/world/decals/grass-fringe.png"
+    },
+    {
+      "kind": "pebble-scatter",
+      "file": "/world/decals/pebble-scatter.png"
+    }
+  ],
+  "props": {
+    "grass-tuft": {
+      "file": "/world/props/grass-tuft.png",
+      "height": 39,
+      "anchor": [
+        0.5,
+        0.8828
+      ],
+      "footprint": {
+        "rx": 7,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "grass-tall": {
+      "file": "/world/props/grass-tall.png",
+      "height": 67,
+      "anchor": [
+        0.5,
+        0.8951
+      ],
+      "footprint": {
+        "rx": 13,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 2,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "grass-yellow-flowers": {
+      "file": "/world/props/grass-yellow-flowers.png",
+      "height": 45,
+      "anchor": [
+        0.5,
+        0.8916
+      ],
+      "footprint": {
+        "rx": 8,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.5,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "clover": {
+      "file": "/world/props/clover.png",
+      "height": 30,
+      "anchor": [
+        0.5,
+        0.8753
+      ],
+      "footprint": {
+        "rx": 7,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "daisies-small": {
+      "file": "/world/props/daisies-small.png",
+      "height": 36,
+      "anchor": [
+        0.5,
+        0.8865
+      ],
+      "footprint": {
+        "rx": 8,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "daisies-large": {
+      "file": "/world/props/daisies-large.png",
+      "height": 50,
+      "anchor": [
+        0.5,
+        0.8988
+      ],
+      "footprint": {
+        "rx": 8,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.2,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "fern": {
+      "file": "/world/props/fern.png",
+      "height": 55,
+      "anchor": [
+        0.5,
+        0.9002
+      ],
+      "footprint": {
+        "rx": 11,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.5,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "reeds": {
+      "file": "/world/props/reeds.png",
+      "height": 60,
+      "anchor": [
+        0.5,
+        0.9036
+      ],
+      "footprint": {
+        "rx": 20,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 2,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "cattails": {
+      "file": "/world/props/cattails.png",
+      "height": 92,
+      "anchor": [
+        0.5,
+        0.9047
+      ],
+      "footprint": {
+        "rx": 20,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 2.5,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "mushrooms": {
+      "file": "/world/props/mushrooms.png",
+      "height": 37,
+      "anchor": [
+        0.5,
+        0.8848
+      ],
+      "footprint": {
+        "rx": 8,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0,
+      "interact": {
+        "type": "squash",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "bush-small": {
+      "file": "/world/props/bush-small.png",
+      "height": 60,
+      "anchor": [
+        0.5,
+        0.9045
+      ],
+      "footprint": {
+        "rx": 24,
+        "ry": 10,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "bush-medium": {
+      "file": "/world/props/bush-medium.png",
+      "height": 87,
+      "anchor": [
+        0.5,
+        0.9047
+      ],
+      "footprint": {
+        "rx": 32,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.2,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "bush-large": {
+      "file": "/world/props/bush-large.png",
+      "height": 117,
+      "anchor": [
+        0.5,
+        0.912
+      ],
+      "footprint": {
+        "rx": 40,
+        "ry": 18,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.5,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "bush-flowering": {
+      "file": "/world/props/bush-flowering.png",
+      "height": 76,
+      "anchor": [
+        0.5,
+        0.9027
+      ],
+      "footprint": {
+        "rx": 30,
+        "ry": 13,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.2,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "oak-medium": {
+      "file": "/world/props/oak-medium.png",
+      "height": 348,
+      "anchor": [
+        0.5,
+        0.9305
+      ],
+      "footprint": {
+        "rx": 29,
+        "ry": 15,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 21,
+          "ry": 21,
+          "dy": -14
+        }
+      ],
+      "sway": 4
+    },
+    "oak-large": {
+      "file": "/world/props/oak-large.png",
+      "height": 448,
+      "anchor": [
+        0.5,
+        0.9326
+      ],
+      "footprint": {
+        "rx": 37,
+        "ry": 19,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 21,
+          "ry": 21,
+          "dy": -14
+        }
+      ],
+      "sway": 5
+    },
+    "pine-medium": {
+      "file": "/world/props/pine-medium.png",
+      "height": 388,
+      "anchor": [
+        0.5,
+        0.9315
+      ],
+      "footprint": {
+        "rx": 25,
+        "ry": 12,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 28,
+          "ry": 28,
+          "dy": -18
+        }
+      ],
+      "sway": 3
+    },
+    "pine-large": {
+      "file": "/world/props/pine-large.png",
+      "height": 488,
+      "anchor": [
+        0.5,
+        0.9328
+      ],
+      "footprint": {
+        "rx": 30,
+        "ry": 15,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 26,
+          "ry": 26,
+          "dy": -16
+        }
+      ],
+      "sway": 4
+    },
+    "flower-planter": {
+      "file": "/world/props/flower-planter.png",
+      "height": 50,
+      "anchor": [
+        0.5,
+        0.8972
+      ],
+      "footprint": {
+        "rx": 30,
+        "ry": 12,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "flower-barrel": {
+      "file": "/world/props/flower-barrel.png",
+      "height": 50,
+      "anchor": [
+        0.5,
+        0.8974
+      ],
+      "footprint": {
+        "rx": 24,
+        "ry": 10,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "bridge": {
+      "file": "/world/props/bridge.png",
+      "height": 202,
+      "anchor": [
+        0.5,
+        0.9145
+      ],
+      "footprint": {
+        "rx": 104,
+        "ry": 35,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "fence-straight": {
+      "file": "/world/props/fence-straight.png",
+      "height": 87,
+      "anchor": [
+        0.5,
+        0.903
+      ],
+      "footprint": {
+        "rx": 40,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "fence-corner": {
+      "file": "/world/props/fence-corner.png",
+      "height": 87,
+      "anchor": [
+        0.5,
+        0.9063
+      ],
+      "footprint": {
+        "rx": 30,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "stone-edging": {
+      "file": "/world/props/stone-edging.png",
+      "height": 29,
+      "anchor": [
+        0.5,
+        0.8698
+      ],
+      "footprint": {
+        "rx": 26,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "crate": {
+      "file": "/world/props/crate.png",
+      "height": 57,
+      "anchor": [
+        0.5,
+        0.903
+      ],
+      "footprint": {
+        "rx": 22,
+        "ry": 10,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 13,
+          "ry": 9,
+          "dy": -6
+        }
+      ],
+      "sway": 0
+    },
+    "barrel": {
+      "file": "/world/props/barrel.png",
+      "height": 68,
+      "anchor": [
+        0.5,
+        0.899
+      ],
+      "footprint": {
+        "rx": 20,
+        "ry": 9,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 16,
+          "ry": 11,
+          "dy": -6
+        }
+      ],
+      "sway": 0
+    },
+    "shop-awning": {
+      "file": "/world/props/shop-awning.png",
+      "height": 127,
+      "anchor": [
+        0.5,
+        0.916
+      ],
+      "footprint": {
+        "rx": 40,
+        "ry": 16,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "crate-stack": {
+      "file": "/world/props/crate-stack.png",
+      "height": 102,
+      "anchor": [
+        0.5,
+        0.9111
+      ],
+      "footprint": {
+        "rx": 34,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 24,
+          "ry": 17,
+          "dy": -7
+        }
+      ],
+      "sway": 0
+    },
+    "elder-house": {
+      "file": "/world/props/elder-house.png",
+      "height": 368,
+      "anchor": [
+        0.5,
+        0.9702
+      ],
+      "footprint": {
+        "rx": 97,
+        "ry": 40,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 97,
+          "ry": 44,
+          "dy": -16
+        }
+      ],
+      "sway": 0
+    },
+    "shop-cottage": {
+      "file": "/world/props/shop-cottage.png",
+      "height": 368,
+      "anchor": [
+        0.5,
+        0.9702
+      ],
+      "footprint": {
+        "rx": 97,
+        "ry": 40,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 97,
+          "ry": 44,
+          "dy": -16
+        }
+      ],
+      "sway": 0
+    },
+    "windmill-house": {
+      "file": "/world/props/windmill-house.png",
+      "height": 388,
+      "anchor": [
+        0.5,
+        0.9707
+      ],
+      "footprint": {
+        "rx": 97,
+        "ry": 40,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 102,
+          "ry": 46,
+          "dy": -17
+        }
+      ],
+      "sway": 0
+    },
+    "flower-cottage": {
+      "file": "/world/props/flower-cottage.png",
+      "height": 368,
+      "anchor": [
+        0.5,
+        0.9702
+      ],
+      "footprint": {
+        "rx": 97,
+        "ry": 40,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 97,
+          "ry": 44,
+          "dy": -16
+        }
+      ],
+      "sway": 0
+    },
+    "tree-apple": {
+      "file": "/world/props/tree-apple.png",
+      "height": 328,
+      "anchor": [
+        0.5,
+        0.9299
+      ],
+      "footprint": {
+        "rx": 29,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 22,
+          "ry": 22,
+          "dy": -15
+        }
+      ],
+      "sway": 4
+    },
+    "tree-blossom": {
+      "file": "/world/props/tree-blossom.png",
+      "height": 338,
+      "anchor": [
+        0.5,
+        0.9302
+      ],
+      "footprint": {
+        "rx": 28,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 24,
+          "ry": 24,
+          "dy": -15
+        }
+      ],
+      "sway": 4
+    },
+    "tree-fruit": {
+      "file": "/world/props/tree-fruit.png",
+      "height": 328,
+      "anchor": [
+        0.5,
+        0.9299
+      ],
+      "footprint": {
+        "rx": 29,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 22,
+          "ry": 22,
+          "dy": -15
+        }
+      ],
+      "sway": 4
+    },
+    "tree-willow": {
+      "file": "/world/props/tree-willow.png",
+      "height": 408,
+      "anchor": [
+        0.5,
+        0.9319
+      ],
+      "footprint": {
+        "rx": 33,
+        "ry": 17,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 27,
+          "ry": 27,
+          "dy": -16
+        }
+      ],
+      "sway": 5
+    },
+    "fence-rail": {
+      "file": "/world/props/fence-rail.png",
+      "height": 87,
+      "anchor": [
+        0.5,
+        0.9043
+      ],
+      "footprint": {
+        "rx": 40,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "fence-woven": {
+      "file": "/world/props/fence-woven.png",
+      "height": 87,
+      "anchor": [
+        0.5,
+        0.9059
+      ],
+      "footprint": {
+        "rx": 40,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "notice-board": {
+      "file": "/world/props/notice-board.png",
+      "height": 157,
+      "anchor": [
+        0.5,
+        0.9213
+      ],
+      "footprint": {
+        "rx": 34,
+        "ry": 13,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "well": {
+      "file": "/world/props/well.png",
+      "height": 147,
+      "anchor": [
+        0.5,
+        0.9195
+      ],
+      "footprint": {
+        "rx": 40,
+        "ry": 18,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 35,
+          "ry": 24,
+          "dy": -10
+        }
+      ],
+      "sway": 0
+    },
+    "lantern-post": {
+      "file": "/world/props/lantern-post.png",
+      "height": 177,
+      "anchor": [
+        0.5,
+        0.9231
+      ],
+      "footprint": {
+        "rx": 22,
+        "ry": 9,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "lantern-curve": {
+      "file": "/world/props/lantern-curve.png",
+      "height": 177,
+      "anchor": [
+        0.5,
+        0.9231
+      ],
+      "footprint": {
+        "rx": 22,
+        "ry": 9,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 0
+    },
+    "meadow-flowers": {
+      "file": "/world/props/meadow-flowers.png",
+      "height": 44,
+      "anchor": [
+        0.5,
+        0.896
+      ],
+      "footprint": {
+        "rx": 8,
+        "ry": 8,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1.2,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    },
+    "bluebell-patch": {
+      "file": "/world/props/bluebell-patch.png",
+      "height": 44,
+      "anchor": [
+        0.5,
+        0.896
+      ],
+      "footprint": {
+        "rx": 11,
+        "ry": 6,
+        "dy": 0
+      },
+      "blocks": [],
+      "sway": 1,
+      "interact": {
+        "type": "shake",
+        "radius": 50,
+        "strength": 1,
+        "duration": 900
+      }
+    }
+  }
+}

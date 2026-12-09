@@ -1,0 +1,396 @@
+{
+  "frames": {
+    "wayfarer_sit_S_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_S_1": {
+      "frame": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_SE_0": {
+      "frame": {
+        "x": 0,
+        "y": 360,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_SE_1": {
+      "frame": {
+        "x": 400,
+        "y": 360,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_E_0": {
+      "frame": {
+        "x": 0,
+        "y": 720,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_E_1": {
+      "frame": {
+        "x": 400,
+        "y": 720,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_NE_0": {
+      "frame": {
+        "x": 0,
+        "y": 1080,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_NE_1": {
+      "frame": {
+        "x": 400,
+        "y": 1080,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_N_0": {
+      "frame": {
+        "x": 0,
+        "y": 1440,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_N_1": {
+      "frame": {
+        "x": 400,
+        "y": 1440,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_NW_0": {
+      "frame": {
+        "x": 0,
+        "y": 1800,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_NW_1": {
+      "frame": {
+        "x": 400,
+        "y": 1800,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_W_0": {
+      "frame": {
+        "x": 0,
+        "y": 2160,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_W_1": {
+      "frame": {
+        "x": 400,
+        "y": 2160,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_SW_0": {
+      "frame": {
+        "x": 0,
+        "y": 2520,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    },
+    "wayfarer_sit_SW_1": {
+      "frame": {
+        "x": 400,
+        "y": 2520,
+        "w": 400,
+        "h": 360
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 360
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 360
+      }
+    }
+  },
+  "animations": {
+    "S": [
+      "wayfarer_sit_S_0",
+      "wayfarer_sit_S_1"
+    ],
+    "SE": [
+      "wayfarer_sit_SE_0",
+      "wayfarer_sit_SE_1"
+    ],
+    "E": [
+      "wayfarer_sit_E_0",
+      "wayfarer_sit_E_1"
+    ],
+    "NE": [
+      "wayfarer_sit_NE_0",
+      "wayfarer_sit_NE_1"
+    ],
+    "N": [
+      "wayfarer_sit_N_0",
+      "wayfarer_sit_N_1"
+    ],
+    "NW": [
+      "wayfarer_sit_NW_0",
+      "wayfarer_sit_NW_1"
+    ],
+    "W": [
+      "wayfarer_sit_W_0",
+      "wayfarer_sit_W_1"
+    ],
+    "SW": [
+      "wayfarer_sit_SW_0",
+      "wayfarer_sit_SW_1"
+    ]
+  },
+  "meta": {
+    "app": "EMBERWICK Original Sprite Pipeline",
+    "version": "1.0",
+    "image": "sit.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 800,
+      "h": 2880
+    },
+    "scale": "1",
+    "frameSize": {
+      "w": 400,
+      "h": 360
+    },
+    "anchor": {
+      "x": 0.5,
+      "y": 0.92
+    },
+    "fps": 4,
+    "loop": true,
+    "directions": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+    ],
+    "mirrored": {
+      "SW": "SE",
+      "W": "E",
+      "NW": "NE"
+    },
+    "padding": 12,
+    "contentHeight": 318
+  }
+}

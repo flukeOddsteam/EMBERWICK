@@ -1,0 +1,40 @@
+{
+  "name": "emberwick",
+  "version": "1.0.0",
+  "description": "A cozy storybook 2D MMORPG-style web game (PixiJS, frame-by-frame chibi sprites).",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "assets": "node scripts/process-painted-assets.mjs && node scripts/process-map-assets.mjs && node scripts/process-actor-assets.mjs && node scripts/process-world-assets.mjs && node scripts/generate-wickhollow.mjs",
+    "world:assets": "node scripts/process-world-assets.mjs && node scripts/generate-wickhollow.mjs",
+    "map:validate": "node scripts/validate-map.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flukeOddsteam/EMBERWICK.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/flukeOddsteam/EMBERWICK/issues"
+  },
+  "homepage": "https://github.com/flukeOddsteam/EMBERWICK#readme",
+  "dependencies": {
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

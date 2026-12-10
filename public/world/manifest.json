@@ -868,6 +868,60 @@
         "strength": 1,
         "duration": 900
       }
+    },
+    "moss-rock": {
+      "file": "/world/props/moss-rock.png",
+      "height": 88,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "footprint": {
+        "rx": 25,
+        "ry": 15,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 20,
+          "ry": 13,
+          "dy": -4
+        }
+      ],
+      "sway": 0,
+      "interact": {
+        "type": "squash",
+        "radius": 42,
+        "strength": 0.08,
+        "duration": 650
+      }
+    },
+    "moss-log": {
+      "file": "/world/props/moss-log.png",
+      "height": 74,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "footprint": {
+        "rx": 36,
+        "ry": 14,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 28,
+          "ry": 10,
+          "dy": -3
+        }
+      ],
+      "sway": 0,
+      "interact": {
+        "type": "squash",
+        "radius": 40,
+        "strength": 0.05,
+        "duration": 550
+      }
     }
   }
 }

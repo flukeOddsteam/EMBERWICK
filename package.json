@@ -15,7 +15,8 @@
     "map:validate": "node scripts/validate-map.mjs",
     "screenshots": "node scripts/capture-screenshots.mjs",
     "test:phase10": "node scripts/phase-10-playwright.mjs",
-    "test:phase11": "node scripts/phase-11-playwright.mjs"
+    "test:phase11": "node scripts/phase-11-playwright.mjs",
+    "test:phase12": "node scripts/phase-12-playwright.mjs"
   },
   "repository": {
     "type": "git",

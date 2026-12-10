@@ -28,7 +28,7 @@ for(const c of configs){
   for(let di=0;di<directions.length;di++){
     const sourceDir=di<5?directions[di]:['NE','E','SE'][di-5];const mirror=di>=5;const row=sourceRows.indexOf(sourceDir);const keyframes=[];
     for(let f=0;f<c.frames;f++){
-      const fb=frameBuffers.get(`${sourceDir}_${f}`);let buf=fb.buf;if(mirror)buf=await sharp(buf).flop().png().toBuffer();const m=await sharp(buf).metadata();const ax=mirror?m.width-fb.ax:fb.ax;const left=f*W+Math.max(4,Math.min(W-4-m.width,Math.round(W/2-ax))),top=BASE-m.height;const name=`wayfarer_${c.move}_${directions[di]}_${f}`;
+      const fb=frameBuffers.get(`${sourceDir}_${f}`);const faceFlip=sourceDir==='E'||sourceDir==='SE';let buf=fb.buf;if(faceFlip)buf=await sharp(buf).flop().png().toBuffer();if(mirror)buf=await sharp(buf).flop().png().toBuffer();const m=await sharp(buf).metadata();const ax=(faceFlip!==mirror)?m.width-fb.ax:fb.ax;const left=f*W+Math.max(4,Math.min(W-4-m.width,Math.round(W/2-ax))),top=BASE-m.height;const name=`wayfarer_${c.move}_${directions[di]}_${f}`;
       packed.push({input:buf,left,top:(di*H)+top});frames[name]={frame:{x:f*W,y:di*H,w:W,h:H},rotated:false,trimmed:false,spriteSourceSize:{x:0,y:0,w:W,h:H},sourceSize:{w:W,h:H}};keyframes.push(name)
     }animations[directions[di]]=keyframes
   }

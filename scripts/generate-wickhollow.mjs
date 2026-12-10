@@ -151,6 +151,7 @@ for (let i = 0; i < 160; i++) { const x = 300 + rand() * (W - 600), y = 400 + ra
 
 const spawn = {x: plaza.x, y: plaza.y + plaza.ry - 30};
 const map = {id: 'wickhollow', width: W, height: H, cellSize: C, base: 'grass', materials: ['grass', 'dirt-path', 'cobblestone', 'flagstone', 'riverbank-sand', 'mud', 'water'], grid: {encoding: 'material-index:1-char-alpha:base36-1-char', columns: COLS, rows: ROWS, rowsData: grid}, spawn,
-  layout: {plaza, pond, bridge: {x: bridgeX, y: bridgeY}, road: {fromX: 1830}, houses: houses.map(h => ({id: h.id, x: h.x, y: h.y}))}, props};
+  layout: {plaza, pond, bridge: {x: bridgeX, y: bridgeY}, road: {fromX: 1830}, houses: houses.map(h => ({id: h.id, x: h.x, y: h.y}))},
+  portals:[{id:'east-gate',x:4700,y:roadY(4700),radius:82,targetMap:'mossfern',target:{x:600,y:2200}}],props};
 await fs.mkdir('public/world/maps', {recursive: true}); await fs.writeFile('public/world/maps/wickhollow.json', JSON.stringify(map));
 console.log(`Wickhollow ${COLS}x${ROWS} cells; ${props.length} props`, Object.entries(props.reduce((m, p) => { const k = /^(oak|pine|tree-)/.test(p.prop) ? 'trees' : /^bush/.test(p.prop) ? 'bushes' : /house|cottage/.test(p.prop) ? 'houses' : /fence/.test(p.prop) ? 'fences' : /lantern/.test(p.prop) ? 'lanterns' : 'other'; m[k] = (m[k] || 0) + 1; return m }, {})).map(e => e.join(':')).join(' '));

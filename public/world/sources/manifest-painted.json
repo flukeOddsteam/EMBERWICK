@@ -868,6 +868,33 @@
         "strength": 1,
         "duration": 900
       }
+    },
+    "moss-rock": {
+      "file": "/world/props/moss-rock.png",
+      "height": 88,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "footprint": {
+        "rx": 25,
+        "ry": 15,
+        "dy": 0
+      },
+      "blocks": [
+        {
+          "rx": 20,
+          "ry": 13,
+          "dy": -4
+        }
+      ],
+      "sway": 0,
+      "interact": {
+        "type": "squash",
+        "radius": 42,
+        "strength": 0.08,
+        "duration": 650
+      }
     }
   }
 }

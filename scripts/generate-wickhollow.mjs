@@ -150,8 +150,9 @@ for (let i = 0; i < 1500; i++) { const x = 200 + rand() * (W - 400), y = 300 + r
 for (let i = 0; i < 160; i++) { const x = 300 + rand() * (W - 600), y = 400 + rand() * (H - 800); if (!open(x, y, 20) || wood(x, y)) continue; if (near(x, y, 230)) continue; add(pick(['grass-tuft', 'grass-tuft', 'clover', 'grass-tall']), x, y) }
 
 const spawn = {x: plaza.x, y: plaza.y + plaza.ry - 30};
-const map = {id: 'wickhollow', width: W, height: H, cellSize: C, base: 'grass', materials: ['grass', 'dirt-path', 'cobblestone', 'flagstone', 'riverbank-sand', 'mud', 'water'], grid: {encoding: 'material-index:1-char-alpha:base36-1-char', columns: COLS, rows: ROWS, rowsData: grid}, spawn,
-  layout: {plaza, pond, bridge: {x: bridgeX, y: bridgeY}, road: {fromX: 1830}, houses: houses.map(h => ({id: h.id, x: h.x, y: h.y}))},
+const map = {id: 'wickhollow', width: W, height: H, cellSize: C, base: 'grass', materials: ['grass', 'dirt-path', 'cobblestone', 'flagstone', 'riverbank-sand', 'mud', 'water', 'grass-mossy', 'dirt-worn'], grid: {encoding: 'material-index:1-char-alpha:base36-1-char', columns: COLS, rows: ROWS, rowsData: grid}, spawn,
+  layout: {plaza, pond, bridge: {x: bridgeX, y: bridgeY}, road: {fromX: 1830}, portalSign:{x:4530,y:roadY(4530)+100}, houses: houses.map(h => ({id: h.id, x: h.x, y: h.y}))},
   portals:[{id:'east-gate',x:4700,y:roadY(4700),radius:82,targetMap:'mossfern',target:{x:600,y:2200}}],props};
+props.push({prop:'notice-board',x:4530,y:roadY(4530)+100,flip:false});
 await fs.mkdir('public/world/maps', {recursive: true}); await fs.writeFile('public/world/maps/wickhollow.json', JSON.stringify(map));
 console.log(`Wickhollow ${COLS}x${ROWS} cells; ${props.length} props`, Object.entries(props.reduce((m, p) => { const k = /^(oak|pine|tree-)/.test(p.prop) ? 'trees' : /^bush/.test(p.prop) ? 'bushes' : /house|cottage/.test(p.prop) ? 'houses' : /fence/.test(p.prop) ? 'fences' : /lantern/.test(p.prop) ? 'lanterns' : 'other'; m[k] = (m[k] || 0) + 1; return m }, {})).map(e => e.join(':')).join(' '));

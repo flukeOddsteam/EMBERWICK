@@ -13,13 +13,15 @@ const actors=[
 const W=256,H=256,BASE=238;
 const getBounds=(d,w,h)=>{let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>24){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return x1<0?null:{left:x0,top:y0,width:x1-x0+1,height:y1-y0+1}};
 const directionSource={S:'SE',SE:'SE',E:'SE',NE:'NE',N:'NE',NW:'NE',W:'SE',SW:'SE'};
-const mirrorSource=new Set(['S','E','N','NW','W','SW']);
+// Monster SE source art looks to screen-right. Keep it for SE/E, mirror it for SW/W.
+// NPC direction processing remains unchanged.
 
 for(const actor of actors){
  const figures=await segmentSheet(actor.file,6,5),source=new Map();
  for(const [dir,row] of Object.entries(actor.sourceRows)){for(let col=0;col<6;col++){const f=figures.get(`${row}_${col}`);if(!f)throw new Error(`${actor.id}: missing source cell row ${row}, column ${col}`);const s=Math.min(204/f.width,210/f.height);
   source.set(`${dir}_${col}`,await sharp(f.raw,{raw:{width:f.width,height:f.height,channels:4}}).resize({width:Math.max(1,Math.round(f.width*s)),height:Math.max(1,Math.round(f.height*s))}).png().toBuffer())}}
   const files=actor.kind==='npc'?{idle:{frames:[0,1,4,5],fps:6,loop:true},talk:{frames:[1,2,3,4],fps:4,loop:true}}:{idle:{frames:[0,1,4,5],fps:6,loop:true},walk:{frames:[0,1,2,3,4,5],fps:10,loop:true},attack:{frames:[0,1,2,3,4,5],fps:12,loop:false},hit:{frames:[2,3],fps:12,loop:false},die:{frames:[1,2,3,4,5],fps:8,loop:false}};
+ const mirrorSource=actor.kind==='monster'?new Set(['S','N','NW','W','SW']):new Set(['S','E','N','NW','W','SW']);
  for(const [move,cfg] of Object.entries(files)){
   const outFrames=[],packed=[],frames={},animations={};
   for(let di=0;di<dirs.length;di++){
